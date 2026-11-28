@@ -154,9 +154,33 @@
   document.body.insertAdjacentHTML('afterbegin', headerHtml);
   document.body.insertAdjacentHTML('beforeend', footerHtml);
 
-  /* 시트 열고 닫기 */
-  function open(id) { $('#' + id).classList.add('open'); document.body.classList.add('lock'); }
-  function close(id) { $('#' + id).classList.remove('open'); document.body.classList.remove('lock'); }
+  /* 시트 열고 닫기
+     휴대폰 뒤로 가기 = 덧창 닫기: 덧창이 떠 있는 동안 방문 기록은 딱 한 칸(덧창끼리 바꿔 열어도 그대로).
+     X·바깥·Esc로 닫으면 그 칸을 되돌리고, 덧창 안 링크로 나가면 그 칸을 새 주소로 바꿔치기한다. */
+  var backing = false, leaving = false;   /* backing: 우리가 부른 뒤로 가기가 아직 안 끝남. leaving: 덧창 안 링크로 나가는 중 */
+  function anyOpen() { return !!$('.sheet.open, .modal.open'); }
+  function onTop() { return !!(history.state && history.state.biumSheet); }
+  function pushSheet() { try { history.pushState({ biumSheet: 1 }, ''); } catch (e) {} }
+  function hideAll() { $$('.sheet.open, .modal.open').forEach(function (s) { s.classList.remove('open'); }); document.body.classList.remove('lock'); }
+  function open(id) { $('#' + id).classList.add('open'); document.body.classList.add('lock'); if (!backing && !onTop()) pushSheet(); }
+  function close(id) {
+    $('#' + id).classList.remove('open'); document.body.classList.remove('lock');
+    /* 한 박자 늦게: '메뉴 닫고 바로 장바구니 열기'면 같은 칸을 이어 쓴다 */
+    setTimeout(function () { if (!anyOpen() && onTop() && !backing && !leaving) { backing = true; history.back(); } }, 0);
+  }
+  window.addEventListener('popstate', function () {
+    if (backing) { backing = false; if (anyOpen() && !onTop()) pushSheet(); return; }   /* 되돌리는 사이에 새로 연 덧창 */
+    if (!onTop()) hideAll();
+  });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) { backing = leaving = false; hideAll(); } });
+  if (onTop()) history.replaceState(null, '');   /* 덧창을 연 채 새로고침 */
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !onTop()) return;
+    var a = e.target.closest('a[href]');
+    if (!a || !a.closest('.sheet, .modal') || (a.target && a.target !== '_self') || a.hasAttribute('download') || !/^https?:$/.test(a.protocol)) return;
+    e.preventDefault(); leaving = true; hideAll(); location.replace(a.href);
+    setTimeout(function () { leaving = false; }, 0);
+  });
   $$('[data-close]').forEach(function (b) { b.addEventListener('click', function () { close(b.getAttribute('data-close')); }); });
   $$('.sheet').forEach(function (s) { s.addEventListener('click', function (e) { if (e.target === s) close(s.id); }); });
   $('#login-modal').addEventListener('click', function (e) { if (e.target.id === 'login-modal') close('login-modal'); });
