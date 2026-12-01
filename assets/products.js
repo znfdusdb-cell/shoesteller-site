@@ -3345,7 +3345,7 @@ window.SHOES = {
    "colors": {
     "white": {
      "ko": "흰색",
-     "price": 129000,
+     "price": 109600,
      "url": "https://www.nike.com/kr/t/%EB%82%98%EC%9D%B4%ED%82%A4-%ED%85%8C%EB%8B%88%EC%8A%A4-%ED%81%B4%EB%9E%98%EC%8B%9D-%EC%97%AC%EC%84%B1-%EC%8B%A0%EB%B0%9C-aNxtyxvx/IQ7387-107"
     }
    }
@@ -3357,12 +3357,12 @@ window.SHOES = {
    "colors": {
     "white": {
      "ko": "올흰",
-     "price": 85000,
+     "price": 59000,
      "url": "https://abcmart.a-rt.com/product/new?prdtNo=1010038483"
     },
     "black": {
      "ko": "블랙",
-     "price": 85000,
+     "price": 59000,
      "url": "https://abcmart.a-rt.com/product/new?prdtNo=1010034906"
     }
    }
@@ -3374,12 +3374,12 @@ window.SHOES = {
    "colors": {
     "white": {
      "ko": "트루화이트",
-     "price": 69000,
+     "price": 48000,
      "url": "https://abcmart.a-rt.com/product/new?prdtNo=1010008642"
     },
     "black": {
      "ko": "블랙",
-     "price": 69000,
+     "price": 48000,
      "url": "https://abcmart.a-rt.com/product/new?prdtNo=1010008525"
     }
    }
@@ -3397,7 +3397,7 @@ window.SHOES = {
     "black": {
      "ko": "블랙",
      "price": 69000,
-     "url": ""
+     "url": "https://www.converse.co.kr/product/%EC%B2%99%ED%85%8C%EC%9D%BC%EB%9F%AC-%EC%98%AC%EC%8A%A4%ED%83%80-%ED%81%B4%EB%9E%98%EC%8B%9D-%EB%B8%94%EB%9E%99/6527/category/23/display/1/"
     }
    }
   },
@@ -3414,12 +3414,12 @@ window.SHOES = {
     "black": {
      "ko": "블랙",
      "price": 75000,
-     "url": ""
+     "url": "https://www.converse.co.kr/product/%EC%B2%99%ED%85%8C%EC%9D%BC%EB%9F%AC-%EC%98%AC%EC%8A%A4%ED%83%80-%ED%81%B4%EB%9E%98%EC%8B%9D-%EB%B8%94%EB%9E%99/6517/category/23/display/1/"
     }
    }
   }
  ],
- "STUDIO_PRICE_CHECKED": "2026-11-11",
+ "STUDIO_PRICE_CHECKED": "2026-12-01",
  "QUOTE": {
   "approved": true,
   "note": "대략적인 견적이에요. 작가가 디자인을 확인한 뒤 실제 견적은 조금 달라질 수 있어요.",
