@@ -944,7 +944,7 @@ footer .biz a { color: inherit; text-decoration: underline; font-size: 11px; }
 .team-bar button[aria-pressed="true"] { background: var(--ink); color: var(--white); border-color: var(--ink); }
 .team-bar button span { color: var(--grey-3); font-size: 11px; margin-left: 4px; }
 .team-bar button[aria-pressed="true"] span { color: inherit; opacity: .7; }
-@media (max-width: 699px) { .team-bar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: calc(-1 * var(--gutter)); padding-right: var(--gutter); } .team-bar::-webkit-scrollbar { display: none; } }
+@media (max-width: 699px) { .team-bar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .team-bar::-webkit-scrollbar { display: none; } }
 /* 후기 모아보기 (11/11) */
 .ra { max-width: 960px; margin: 0 auto 80px; }
 .ra .rv-sum { margin-top: 8px; }
@@ -969,3 +969,20 @@ footer .biz a { color: inherit; text-decoration: underline; font-size: 11px; }
 .gbtn small { font-size: 12px; opacity: .8; }
 .co .addr3 { display: grid; grid-template-columns: 110px 1fr; gap: 10px; }
 .payres { border: 1px solid var(--black); padding: 14px 16px; font-size: 14px; margin: 0 0 18px; text-align: left; }
+
+/* 폰 고장 3건 (12/09 점검) */
+/* 1) 분류 아래 단추 줄: 화면 밖으로 20px 나가던 음수 여백을 뺌(위 .team-bar) — 줄 안에서만 옆으로 넘김 */
+/* 2) 첫 화면 폰 영상 오른쪽 끝에 영상 속 둥근 로고 조각이 6~8초에 비침 → 오른쪽 3%만 틀 밖으로 */
+/* 3) 떠 있는 단추: 폰에서 작게(44px)·구석으로, 아래로 내려 읽는 동안은 숨고 위로 올리면 다시 나옴(site.js) */
+@media (max-width: 759px) {
+  .hero { overflow: hidden; }
+  .hero #hero-video { width: 103%; max-width: none; }
+  .fabs { right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); transition: transform .22s ease, opacity .22s ease; }
+  .fab-cart, .fabs .kakao { width: 44px; height: 44px; }
+  .fab-cart svg, .fabs .kakao svg { width: 21px; height: 21px; }
+  .fabs.away { transform: translateY(calc(100% + 24px)); opacity: 0; pointer-events: none; }
+  .fabs.away:focus-within { transform: none; opacity: 1; pointer-events: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .fabs { transition: none; } }
+/* 4) 후기 모아보기: 사진 4칸(80px 고정)이 글 칸보다 넓어 폰에서 54px 밀림 → 칸 너비에 맞춰 줄어들게 */
+@media (max-width: 699px) { .ra-item { grid-template-columns: 72px minmax(0, 1fr); } .ra .rv-ph { grid-template-columns: repeat(4, minmax(0, 80px)); } }
