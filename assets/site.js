@@ -204,6 +204,20 @@
   }
   $('#cart-btn').addEventListener('click', function () { renderCart(); open('cart-sheet'); });
   var fcb = document.getElementById('fab-cart'); if (fcb) fcb.addEventListener('click', function () { renderCart(); open('cart-sheet'); });
+  /* 폰: 아래로 내려 읽는 동안 떠 있는 단추를 숨기고, 위로 올리면 다시 보인다 (12/09 글·카드 가림) */
+  (function () {
+    var f = document.querySelector('.fabs'); if (!f || !window.matchMedia) return;
+    var mq = window.matchMedia('(max-width: 759px)'), last = Math.max(0, window.pageYOffset || 0), wait = false;
+    window.addEventListener('scroll', function () {
+      if (wait) return; wait = true;
+      window.requestAnimationFrame(function () {
+        wait = false; var y = Math.max(0, window.pageYOffset || 0), d = y - last;
+        if (!mq.matches) { f.classList.remove('away'); last = y; return; }
+        if (Math.abs(d) < 8) return;
+        f.classList.toggle('away', d > 0 && y > 60); last = y;
+      });
+    }, { passive: true });
+  })();
   var toastTimer;
   function toast(msg) { var el = $('#toast'); el.textContent = msg; el.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.classList.remove('on'); }, 1800); }
 
