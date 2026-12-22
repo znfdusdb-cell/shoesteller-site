@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BIUM flower shoes</title>
+<meta name="description" content="Kkotsin: hand-painted flower shoes from Korea. Choose a flower for what you want to say, and we paint it on one pair, for one person.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="assets/brand/logo-black-160.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0a0a0a;--soft:#5c5c5c;--line:#dedede;--sun:#f6c915;--g:clamp(16px,4vw,56px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 'Instrument Sans',system-ui,sans-serif;overflow-x:clip}
+img{display:block;width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3,p,ol,ul,dl,dd,blockquote,figure{margin:0;padding:0}
+h2{font-size:clamp(30px,4.6vw,52px);line-height:1.05;font-weight:500;letter-spacing:-.02em;text-wrap:balance}
+header{position:sticky;top:0;z-index:5;background:#fff;display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px;padding:0 var(--g)}
+header .b{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.06em;text-decoration:none}
+header .b img{width:30px}
+nav{display:flex;gap:24px}
+nav a{text-decoration:none;font-size:15px}
+nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;background:var(--ink);color:#fff;border:1px solid var(--ink);font:500 16px 'Instrument Sans',sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#fff;color:var(--ink)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.hero{display:grid;grid-template-columns:1fr 1fr;background:var(--sun)}
+.hero div{padding:clamp(32px,6vw,88px) var(--g);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:22px}
+.hero h1{font-size:clamp(44px,7.4vw,104px);line-height:.95;font-weight:500;letter-spacing:-.04em;text-wrap:balance}
+.hero p{max-width:40ch;font-size:clamp(17px,1.4vw,20px)}
+.hero img{height:100%;min-height:340px;max-height:720px;object-fit:cover}
+section{padding:clamp(56px,8vw,112px) var(--g)}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,80px);align-items:start}
+.two p+p{margin-top:16px}
+.big{font-size:clamp(19px,1.8vw,25px);line-height:1.45}
+.fl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 14px;margin-top:40px;align-items:start}
+.fl button{all:unset;cursor:pointer;display:block}
+.fl button:focus-visible{outline:3px solid var(--sun);outline-offset:4px}
+.fl .ph{aspect-ratio:1;overflow:hidden;background:#f2f2f2}
+.fl img{height:100%;object-fit:cover;transition:transform .6s}
+.fl button:hover img{transform:scale(1.03)}
+.fl b{display:block;margin-top:14px;font-weight:500;font-size:22px;letter-spacing:-.01em}
+.fl span{display:block;color:var(--soft);max-width:34ch}
+.fl [aria-pressed=true] .ph{box-shadow:0 0 0 4px var(--sun)}
+.make{background:var(--ink);color:#fff;padding:0;display:grid;grid-template-columns:1fr 1fr}
+.make>div{padding:clamp(48px,7vw,104px) var(--g)}
+.make img{height:100%;object-fit:cover;min-height:360px}
+.make ol{list-style:none;margin-top:32px}
+.make li{padding:18px 0;border-top:1px solid #3a3a3a}
+.make li b{font-weight:500;font-size:19px;display:block}
+.make li span{color:#bdbdbd}
+.said{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:40px}
+blockquote p{font-size:19px;line-height:1.45}
+blockquote footer{margin-top:14px;color:var(--soft);font-size:15px}
+.note{margin-top:32px;color:var(--soft);font-size:15px;max-width:70ch}
+.ask{background:#f4f1ea}
+form{display:grid;gap:20px}
+label,legend{font-weight:500;display:block;margin-bottom:6px;padding:0}
+input,select,textarea{width:100%;min-height:50px;padding:12px 14px;border:1px solid #8c8c8c;background:#fff;color:var(--ink);font:16px 'Instrument Sans',sans-serif;border-radius:0}
+textarea{min-height:120px;resize:vertical}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.err{color:#b00020;font-size:15px}
+.out{border:1px solid var(--ink);background:#fff;padding:20px}
+.out pre{white-space:pre-wrap;font:15px/1.5 'Instrument Sans',sans-serif;margin:0 0 16px;overflow-wrap:anywhere}
+details{border-top:1px solid var(--line);padding:18px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:500;font-size:18px}
+details p{margin-top:10px;max-width:66ch;color:#333}
+footer.f{background:var(--ink);color:#cfcfcf;padding:48px var(--g);font-size:15px;display:grid;gap:14px}
+footer.f p{max-width:80ch}
+@media(max-width:800px){
+ nav a:not(.k){display:none}
+ .hero,.make,.two{grid-template-columns:minmax(0,1fr)}
+ .hero img{order:-1;max-height:none;aspect-ratio:1/1;min-height:0}
+ .hero div{padding-block:32px 40px}
+ .fl{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 10px}
+ .fl b{font-size:18px}.fl span{font-size:15px}
+ .said{grid-template-columns:minmax(0,1fr)}
+ .make img{aspect-ratio:1/1;min-height:0}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+  <a class="b" href="uk.html"><img src="assets/brand/logo-black-160.png" alt="">BIUM</a>
+  <nav aria-label="Main"><a href="#flowers">Flowers</a><a href="#how">How it works</a><a href="#questions">Questions</a><a class="k" href="#ask">Ask for a sketch</a></nav>
+</header>
+<main>
+  <div class="hero">
+    <div>
+      <h1>May your path be all flowers</h1>
+      <p>In Korea, you wish someone a flower path. So you give them flower shoes. We paint yours by hand, on one pair, for one person.</p>
+      <a class="btn" href="#flowers">Choose a flower</a>
+    </div>
+    <img src="assets/p/freesia/01.jpg" alt="White low-top shoe held up against yellow blossom, painted with yellow freesias" width="1400" height="1400">
+  </div>
+
+  <section class="two">
+    <h2>A gift called kkotsin</h2>
+    <div class="big">
+      <p>Kkotsin (꽃신) means flower shoes. People in Korea give them when someone comes home, turns a year older, or starts again. The wish is simple: from here on, may you only walk on flowers.</p>
+      <p>BIUM is one painter in Goyang, near Seoul, who has been putting that wish on shoes since 2019.</p>
+    </div>
+  </section>
+
+  <section id="flowers" style="padding-top:0">
+    <h2>Say it with a flower</h2>
+    <div class="fl" id="fl"></div>
+    <p class="note">These are pairs we have already painted. Colours, placement and a short name or date can change. Flower meanings are the ones used in Korea.</p>
+  </section>
+
+  <section class="make" id="how">
+    <img src="assets/p01-l.jpg" alt="A hand painting yellow freesias on a white shoe, with fresh freesias beside it" loading="lazy" width="1200" height="1200">
+    <div>
+      <h2>From your story to a painted pair</h2>
+      <ol>
+        <li><b>Tell us who it is for</b><span>The person, the occasion and the date you need it by.</span></li>
+        <li><b>Agree the pair and the price</b><span>We suggest a plain pair in your UK size, or paint a new pair you send us.</span></li>
+        <li><b>See a sketch first</b><span>Two rounds of changes are included. Nothing is painted until you say yes.</span></li>
+        <li><b>We paint, seal and send it</b><span>Painting takes 3 to 7 days. We confirm the delivery date before you pay.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <h2>What people wrote back</h2>
+    <div class="said">
+      <blockquote><p>I ordered these for my mum. She said that of all her birthday presents, she liked these the most.</p><footer>J, camellia pair, September 2021</footer></blockquote>
+      <blockquote><p>My mother is in rehabilitation. She told me everyone on her ward was envious.</p><footer>Kang, forget-me-not pair, May 2022</footer></blockquote>
+      <blockquote><p>My girlfriend loves them so much. She says they are too pretty to wear.</p><footer>Seong, cosmos pair, March 2025</footer></blockquote>
+    </div>
+    <p class="note">Shortened and translated from Korean reviews on idus, a Korean marketplace for makers.</p>
+  </section>
+
+  <section class="ask two" id="ask">
+    <div>
+      <h2>Ask for a sketch</h2>
+      <p class="big" style="margin-top:20px">Tell us about the person. We reply on Instagram with a sketch idea and a price in pounds. Asking costs nothing.</p>
+    </div>
+    <form id="f" novalidate>
+      <div class="pair">
+        <div><label for="flower">Flower</label><select id="flower"></select></div>
+        <div><label for="size">UK shoe size</label><select id="size"></select></div>
+      </div>
+      <div><label for="who">Who is it for, and why now?</label><textarea id="who" aria-describedby="e-who" placeholder="My sister. She starts a new job in March."></textarea><p class="err" id="e-who" role="alert"></p></div>
+      <div class="pair">
+        <div><label for="when">Date you need it</label><input id="when" type="date"></div>
+        <div><label for="word">Name or date to paint</label><input id="word" maxlength="12" placeholder="Optional"></div>
+      </div>
+      <button class="btn" type="submit">Write my message</button>
+      <div class="out" id="out" hidden tabindex="-1">
+        <pre id="msg"></pre>
+        <button class="btn" type="button" id="copy">Copy and open Instagram</button>
+        <p class="note" id="st" role="status" style="margin-top:12px">Paste it into a message to @bium._.4581. Nothing is sent until you press send there.</p>
+      </div>
+    </form>
+  </section>
+
+  <section id="questions">
+    <h2 style="margin-bottom:32px">Questions</h2>
+    <details open><summary>Can I send my own shoes?</summary><p>Yes, if they are new and made of leather or canvas. Other materials do not hold paint as well. Ask first, so we can check the pair before you post it.</p></details>
+    <details><summary>Will the paint come off?</summary><p>We use paint made for shoes and seal it. Wipe marks with lukewarm water and a mild cleaner. Do not machine wash, soak or scrub. If the paint chips within a year, we repair it once for free. You pay the postage to us.</p></details>
+    <details><summary>Can I return them?</summary><p>Each pair is painted for one person, so we cannot take it back if you change your mind once painting has started. If it arrives damaged or is not what you approved, tell us and we will put it right. Your legal rights are not affected.</p></details>
+    <details><summary>Will I pay customs charges?</summary><p>Pairs are sent from Korea. We tell you the full cost, including any UK tax or duty, before you decide.</p></details>
+    <details><summary>Can you paint a football badge or a cartoon character?</summary><p>No. We only paint our own drawings. We can use your team's colours, a date or a place that matters to you.</p></details>
+  </section>
+</main>
+<footer class="f">
+  <p><strong style="color:#fff">BIUM</strong> · Hand-painted in Goyang, South Korea · <a href="https://www.instagram.com/bium._.4581/">Instagram</a> · <a href="https://www.youtube.com/@bium4581">YouTube</a> · <a href="index.html">한국어</a></p>
+  <p>BIUM is independent. We are not connected with, or approved by, the makers of any shoe we paint. Painting may affect the maker's own guarantee.</p>
+</footer>
+<script>
+{
+  const F = [
+    ['Freesia', 'I am cheering for what comes next', 'freesia/04'],
+    ['Camellia', 'My heart burns for you', 'camellia/05'],
+    ['Forget-me-not', 'Do not forget me', 'forgetmenot/01'],
+    ['Cherry blossom', 'You are beautiful, inside too', 'cherryline/01'],
+    ['Edelweiss', 'A memory I keep', 'edelweiss/06'],
+    ['Peony', 'May you want for nothing', 'moran/01']
+  ];
+  const $ = id => document.getElementById(id);
+  $('fl').innerHTML = F.map(([n, m, p]) => `<button type="button" data-f="${n}" aria-pressed="false"><div class="ph"><img src="assets/p/${p}.jpg" alt="${n} painted on a shoe" loading="lazy"></div><b>${n}</b><span>${m}</span></button>`).join('');
+  $('flower').innerHTML = F.map(f => `<option>${f[0]}</option>`).join('') + '<option>Something else</option>';
+  let s = '<option value="">Not sure yet</option>';
+  for (let i = 3; i <= 11; i += .5) s += `<option>${i}</option>`;
+  $('size').innerHTML = s;
+  const mark = () => document.querySelectorAll('[data-f]').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === $('flower').value));
+  $('fl').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; $('flower').value = b.dataset.f; mark(); $('ask').scrollIntoView(); $('who').focus({ preventScroll: true }); });
+  $('flower').addEventListener('change', mark);
+  $('f').addEventListener('submit', e => {
+    e.preventDefault();
+    const who = $('who').value.trim();
+    $('e-who').textContent = who ? '' : 'Tell us a little about the person, even one line.';
+    if (!who) return $('who').focus();
+    const d = $('when').value;
+    $('msg').textContent = ['Hi BIUM, I would like a sketch.', 'Flower: ' + $('flower').value, 'UK size: ' + ($('size').value || 'not sure yet'), 'For: ' + who, d && 'Needed by: ' + new Date(d + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }), $('word').value.trim() && 'To paint: ' + $('word').value.trim()].filter(Boolean).join('\n');
+    $('out').hidden = false; $('out').focus();
+  });
+  $('copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText($('msg').textContent); $('st').textContent = 'Copied. Paste it into a message to @bium._.4581 and press send there.'; }
+    catch { $('st').textContent = 'We could not copy it. Select the text above, then message @bium._.4581.'; }
+    window.open('https://www.instagram.com/bium._.4581/', '_blank', 'noopener');
+  });
+}
+</script>
+</body>
+</html>
