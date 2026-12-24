@@ -838,6 +838,7 @@ footer .bottom .wordmark { font-size: 15px; }
 .pdm-sizes button { font-family: var(--font-latin); font-size: 13px; padding: 4px 2px; border-bottom: 1px solid transparent; color: var(--ink); }
 .pdm-sizes button[aria-pressed="true"] { border-bottom-color: var(--ink); font-weight: 600; }
 .pdm-select { width: 100%; min-height: 50px; border: 1px solid var(--grey-2); padding: 0 12px; margin-bottom: 12px; background: var(--white); border-radius: 0; }
+.pdm-cap { margin: 18px 0 10px; font-size: 14px; line-height: 1.55; }
 .pdm-alt { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 14px; }
 .pdm-info .msg { color: #B3261E; font-size: 12px; min-height: 18px; margin-top: 8px; }
 .pdm-trust { list-style: none; padding: 0; margin: 18px 0 24px; display: grid; gap: 12px; font-size: 12px; }

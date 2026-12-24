@@ -3267,6 +3267,10 @@ window.SHOES = {
    "사이즈를 골라 주세요",
    "SELECT YOUR SIZE"
   ],
+  "pd.cap": [
+   "한 분 한 분 정성껏 그리느라 하루 세 분만 주문을 받아요.",
+   "Each pair is painted by one artist, so I take only three orders a day."
+  ],
   "pd.trust1": [
    "한 켤레씩 손으로 그려요",
    "Hand-painted, pair by pair"
