@@ -3949,6 +3949,82 @@ window.SHOES = {
    "FAQ",
    "FAQ"
   ],
+  "mk.0h": [
+    "흰 신발 한 켤레에서 시작합니다",
+    "It starts with a plain white pair"
+  ],
+  "mk.0p": [
+    "한 켤레가 완성되기까지의 제작 과정입니다.",
+    "How one pair is made, step by step."
+  ],
+  "mk.1h": [
+    "표면 손질",
+    "Preparing the surface"
+  ],
+  "mk.1p": [
+    "물감이 잘 붙도록 먼저 깨끗이 닦습니다.",
+    "Cleaned first, so the paint holds."
+  ],
+  "mk.2h": [
+    "꽃 자리 잡기",
+    "Placing the flowers"
+  ],
+  "mk.2p": [
+    "필름을 붙이고, 꽃이 들어갈 자리만 오려 냅니다.",
+    "We lay down film and cut out only where the flowers will go."
+  ],
+  "mk.3h": [
+    "색 올리기",
+    "Laying the colour"
+  ],
+  "mk.3p": [
+    "오려 낸 자리에 바탕색을 얇게 올립니다.",
+    "A thin base colour goes into the open shape."
+  ],
+  "mk.4h": [
+    "필름 떼기",
+    "Peeling the film"
+  ],
+  "mk.4p": [
+    "색이 마르면 필름을 천천히 떼어 냅니다.",
+    "Once dry, the film comes off slowly."
+  ],
+  "mk.5h": [
+    "꽃잎 한 장씩",
+    "Petal by petal"
+  ],
+  "mk.5p": [
+    "꽃잎의 결과 테두리, 꽃술과 가지를 붓으로 그립니다.",
+    "Veins, outlines, stamens and stems, all by brush."
+  ],
+  "mk.6h": [
+    "이름 새기기",
+    "Adding the name"
+  ],
+  "mk.6p": [
+    "이니셜이나 날짜를 손으로 적습니다.",
+    "Initials or a date, written by hand."
+  ],
+  "mk.7h": [
+    "코팅과 건조",
+    "Coating and drying"
+  ],
+  "mk.7p": [
+    "그림 위를 코팅하고 충분히 말립니다.",
+    "The painting is coated and left to dry fully."
+  ],
+  "mk.8h": [
+    "한 켤레 완성",
+    "One finished pair"
+  ],
+  "mk.8p": [
+    "한 분 한 분의 완성도를 위해 하루 세 분만 주문받고, 7일 안에 보내 드립니다.",
+    "We take only three orders a day to do each one properly, and ship within 7 days."
+  ],
+  "mk.skip": [
+    "건너뛰기",
+    "Skip"
+  ],
   "hero.lbl2": [
    "NEW WORKS",
    "NEW WORKS"

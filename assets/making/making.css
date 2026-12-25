@@ -1,0 +1,22 @@
+/* 첫 화면: 신발 한 켤레가 완성되는 과정 (스크롤이 곧 작업 진행) */
+.making { position: relative; height: 1050vh; height: 1050svh; background: #0B0A0A; color: #fff; }
+.making .mk-stage { position: sticky; top: var(--mk-top, 0px); height: calc(100vh - var(--mk-top, 0px)); height: calc(100svh - var(--mk-top, 0px)); overflow: hidden; }
+.making canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .9s; }
+.making.ready canvas { opacity: 1; }
+.making .mk-beat { position: absolute; z-index: 2; left: var(--gutter); bottom: 13%; width: min(330px, 78vw); opacity: 0; visibility: hidden; }
+.making .mk-beat b { display: block; font-family: var(--font-latin); font-weight: 400; font-size: 13px; letter-spacing: .12em; opacity: .62; margin-bottom: 10px; font-variant-numeric: tabular-nums; }
+.making .mk-beat h2 { font-family: var(--font-kr); font-weight: 500; font-size: clamp(25px, 2.7vw, 38px); line-height: 1.3; letter-spacing: -.02em; }
+.making .mk-beat p { margin-top: 12px; font-size: 15px; line-height: 1.75; opacity: .8; }
+.making .mk-end { color: var(--black); }
+.making .mk-end p { opacity: 1; color: #333; }
+.making .mk-end .btn { margin-top: 22px; }
+.making .mk-line { position: absolute; z-index: 2; left: 0; bottom: 0; height: 2px; width: 100%; transform-origin: 0 0; transform: scaleX(0); background: currentColor; opacity: .55; }
+.making .mk-skip { position: absolute; z-index: 3; right: var(--gutter); top: 12px; font-size: 13px; padding: 10px 0; text-decoration: none; color: inherit; opacity: .7; }
+.making .mk-skip:hover { opacity: 1; }
+.making .mk-stage.light .mk-skip { visibility: hidden; }
+.making .mk-stage.light { color: var(--black); }
+@media (max-width: 759px) {
+  .making { height: 900vh; height: 900svh; }
+  .making .mk-beat { bottom: 74px; width: auto; right: var(--gutter); }
+  .making .mk-beat p { max-width: 21em; margin-top: 8px; }
+}
