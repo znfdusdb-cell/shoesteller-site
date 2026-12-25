@@ -3,7 +3,7 @@ window.B=(k,root)=>[...(root||document).querySelectorAll('button')].filter(b=>b.
 window.U=async(f,t=20000)=>{const e=Date.now()+t;while(Date.now()<e){const r=f();if(r)return r;await w(200)}throw Error('timeout '+f.toString().slice(0,60))};
 window.put=(el,v)=>{const P=el.tagName=='TEXTAREA'?HTMLTextAreaElement:HTMLInputElement;Object.getOwnPropertyDescriptor(P.prototype,'value').set.call(el,v);el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}))};
 window.C=()=>[...document.querySelectorAll('.ProductFormCmsComponent')];
-window.TB=k=>B(k).filter(b=>b.innerText.trim()==k&&b.getBoundingClientRect().width>0).slice(-1)[0];
+window.TB=k=>[...document.querySelectorAll('*')].filter(e=>e.children.length==0&&e.textContent.trim()==k&&e.getBoundingClientRect().width>0&&e.getBoundingClientRect().y<115&&!e.closest('.ProductFormCmsComponent')).slice(-1)[0];
 window.SV=()=>B('저장').filter(b=>b.innerText.trim()=='저장'&&b.getBoundingClientRect().width>0).slice(-1)[0];
 window.X=c=>c.querySelector('textarea:not([aria-hidden=true])');
 window.seq=()=>C().map((c,i)=>i+':'+(X(c)?X(c).value.slice(0,16).replace(/\n/g,' '):c.querySelector('img')?'[img]':'[line]')).join(' | ');
