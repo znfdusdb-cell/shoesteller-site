@@ -149,6 +149,19 @@ window.SHOES = {
        "add": 20000
       }
      ]
+    },
+    {
+     "name": "제작 기간",
+     "choices": [
+      {
+       "label": "7일 안 발송",
+       "add": 0
+      },
+      {
+       "label": "3일 안 발송, 먼저 문의(휴일 제외)",
+       "add": 20000
+      }
+     ]
     }
    ],
    "season": "autumn"
@@ -200,6 +213,19 @@ window.SHOES = {
        "add": 20000
       }
      ]
+    },
+    {
+     "name": "제작 기간",
+     "choices": [
+      {
+       "label": "7일 안 발송",
+       "add": 0
+      },
+      {
+       "label": "3일 안 발송, 먼저 문의(휴일 제외)",
+       "add": 20000
+      }
+     ]
     }
    ],
    "season": "spring"
@@ -243,7 +269,22 @@ window.SHOES = {
    "sources": [
     "https://www.idus.com/v2/product/62c7eebf-7256-4d47-9082-b57ddaec7350"
    ],
-   "season": "spring"
+   "season": "spring",
+   "options": [
+    {
+     "name": "제작 기간",
+     "choices": [
+      {
+       "label": "7일 안 발송",
+       "add": 0
+      },
+      {
+       "label": "3일 안 발송, 먼저 문의(휴일 제외)",
+       "add": 20000
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "af1cherry",
@@ -304,6 +345,19 @@ window.SHOES = {
        "add": 0
       }
      ]
+    },
+    {
+     "name": "제작 기간",
+     "choices": [
+      {
+       "label": "7일 안 발송",
+       "add": 0
+      },
+      {
+       "label": "3일 안 발송, 먼저 문의(휴일 제외)",
+       "add": 20000
+      }
+     ]
     }
    ],
    "season": "spring"
@@ -356,6 +410,19 @@ window.SHOES = {
        "add": 0
       }
      ]
+    },
+    {
+     "name": "제작 기간",
+     "choices": [
+      {
+       "label": "7일 안 발송",
+       "add": 0
+      },
+      {
+       "label": "3일 안 발송, 먼저 문의(휴일 제외)",
+       "add": 20000
+      }
+     ]
     }
    ]
   },
@@ -403,6 +470,19 @@ window.SHOES = {
       {
        "label": "크라프트지 선물 포장",
        "add": 0
+      }
+     ]
+    },
+    {
+     "name": "제작 기간",
+     "choices": [
+      {
+       "label": "7일 안 발송",
+       "add": 0
+      },
+      {
+       "label": "3일 안 발송, 먼저 문의(휴일 제외)",
+       "add": 20000
       }
      ]
     }
@@ -461,6 +541,19 @@ window.SHOES = {
        "add": 35000
       }
      ]
+    },
+    {
+     "name": "제작 기간",
+     "choices": [
+      {
+       "label": "7일 안 발송",
+       "add": 0
+      },
+      {
+       "label": "3일 안 발송, 먼저 문의(휴일 제외)",
+       "add": 20000
+      }
+     ]
     }
    ],
    "season": "spring"
@@ -509,6 +602,19 @@ window.SHOES = {
       {
        "label": "가죽",
        "add": 10000
+      }
+     ]
+    },
+    {
+     "name": "제작 기간",
+     "choices": [
+      {
+       "label": "7일 안 발송",
+       "add": 0
+      },
+      {
+       "label": "3일 안 발송, 먼저 문의(휴일 제외)",
+       "add": 20000
       }
      ]
     }
@@ -569,6 +675,19 @@ window.SHOES = {
        "add": 40000
       }
      ]
+    },
+    {
+     "name": "제작 기간",
+     "choices": [
+      {
+       "label": "7일 안 발송",
+       "add": 0
+      },
+      {
+       "label": "3일 안 발송, 먼저 문의(휴일 제외)",
+       "add": 20000
+      }
+     ]
     }
    ]
   },
@@ -604,7 +723,22 @@ window.SHOES = {
    "sources": [
     "https://smartstore.naver.com/bium4581/products/9522814949"
    ],
-   "team": "chelsea"
+   "team": "chelsea",
+   "options": [
+    {
+     "name": "제작 기간",
+     "choices": [
+      {
+       "label": "7일 안 발송",
+       "add": 0
+      },
+      {
+       "label": "3일 안 발송, 먼저 문의(휴일 제외)",
+       "add": 20000
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "spurs",
@@ -661,6 +795,19 @@ window.SHOES = {
        "add": 20000
       }
      ]
+    },
+    {
+     "name": "제작 기간",
+     "choices": [
+      {
+       "label": "7일 안 발송",
+       "add": 0
+      },
+      {
+       "label": "3일 안 발송, 먼저 문의(휴일 제외)",
+       "add": 20000
+      }
+     ]
     }
    ]
   },
@@ -703,7 +850,22 @@ window.SHOES = {
    "sources": [
     "https://smartstore.naver.com/bium4581/products/4586733719"
    ],
-   "team": "arsenal"
+   "team": "arsenal",
+   "options": [
+    {
+     "name": "제작 기간",
+     "choices": [
+      {
+       "label": "7일 안 발송",
+       "add": 0
+      },
+      {
+       "label": "3일 안 발송, 먼저 문의(휴일 제외)",
+       "add": 20000
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "kangin",
@@ -759,6 +921,19 @@ window.SHOES = {
        "add": 0
       }
      ]
+    },
+    {
+     "name": "제작 기간",
+     "choices": [
+      {
+       "label": "7일 안 발송",
+       "add": 0
+      },
+      {
+       "label": "3일 안 발송, 먼저 문의(휴일 제외)",
+       "add": 20000
+      }
+     ]
     }
    ]
   },
@@ -779,7 +954,22 @@ window.SHOES = {
    "pos": [
     37
    ],
-   "team": "korea"
+   "team": "korea",
+   "options": [
+    {
+     "name": "제작 기간",
+     "choices": [
+      {
+       "label": "7일 안 발송",
+       "add": 0
+      },
+      {
+       "label": "3일 안 발송, 먼저 문의(휴일 제외)",
+       "add": 20000
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "inzaghi",
@@ -829,6 +1019,19 @@ window.SHOES = {
       {
        "label": "추가함",
        "add": 40000
+      }
+     ]
+    },
+    {
+     "name": "제작 기간",
+     "choices": [
+      {
+       "label": "7일 안 발송",
+       "add": 0
+      },
+      {
+       "label": "3일 안 발송, 먼저 문의(휴일 제외)",
+       "add": 20000
       }
      ]
     }
@@ -890,6 +1093,19 @@ window.SHOES = {
        "add": 20000
       }
      ]
+    },
+    {
+     "name": "제작 기간",
+     "choices": [
+      {
+       "label": "7일 안 발송",
+       "add": 0
+      },
+      {
+       "label": "3일 안 발송, 먼저 문의(휴일 제외)",
+       "add": 20000
+      }
+     ]
     }
    ]
   },
@@ -932,6 +1148,21 @@ window.SHOES = {
    ],
    "sources": [
     "https://www.idus.com/v2/product/7d9e93ec-c144-46cf-91ca-28166ca826c1"
+   ],
+   "options": [
+    {
+     "name": "제작 기간",
+     "choices": [
+      {
+       "label": "7일 안 발송",
+       "add": 0
+      },
+      {
+       "label": "3일 안 발송, 먼저 문의(휴일 제외)",
+       "add": 20000
+      }
+     ]
+    }
    ]
   },
   {
@@ -996,6 +1227,19 @@ window.SHOES = {
        "label": "유관순 그레이",
        "add": 0,
        "photo": 6
+      }
+     ]
+    },
+    {
+     "name": "제작 기간",
+     "choices": [
+      {
+       "label": "7일 안 발송",
+       "add": 0
+      },
+      {
+       "label": "3일 안 발송, 먼저 문의(휴일 제외)",
+       "add": 20000
       }
      ]
     }
@@ -1094,6 +1338,19 @@ window.SHOES = {
        "add": 2000
       }
      ]
+    },
+    {
+     "name": "제작 기간",
+     "choices": [
+      {
+       "label": "7일 안 발송",
+       "add": 0
+      },
+      {
+       "label": "3일 안 발송, 먼저 문의(휴일 제외)",
+       "add": 20000
+      }
+     ]
     }
    ]
   },
@@ -1163,6 +1420,19 @@ window.SHOES = {
       {
        "label": "풀패키지 (은공예 세트 + 평생 A/S)",
        "add": 378000
+      }
+     ]
+    },
+    {
+     "name": "제작 기간",
+     "choices": [
+      {
+       "label": "7일 안 발송",
+       "add": 0
+      },
+      {
+       "label": "3일 안 발송, 먼저 문의(휴일 제외)",
+       "add": 20000
       }
      ]
     }
@@ -1239,6 +1509,19 @@ window.SHOES = {
        "add": 0
       }
      ]
+    },
+    {
+     "name": "제작 기간",
+     "choices": [
+      {
+       "label": "7일 안 발송",
+       "add": 0
+      },
+      {
+       "label": "3일 안 발송, 먼저 문의(휴일 제외)",
+       "add": 20000
+      }
+     ]
     }
    ],
    "season": "spring"
@@ -1306,6 +1589,19 @@ window.SHOES = {
        "add": 0
       }
      ]
+    },
+    {
+     "name": "제작 기간",
+     "choices": [
+      {
+       "label": "7일 안 발송",
+       "add": 0
+      },
+      {
+       "label": "3일 안 발송, 먼저 문의(휴일 제외)",
+       "add": 20000
+      }
+     ]
     }
    ],
    "season": "summer"
@@ -1360,6 +1656,19 @@ window.SHOES = {
        "add": 0
       }
      ]
+    },
+    {
+     "name": "제작 기간",
+     "choices": [
+      {
+       "label": "7일 안 발송",
+       "add": 0
+      },
+      {
+       "label": "3일 안 발송, 먼저 문의(휴일 제외)",
+       "add": 20000
+      }
+     ]
     }
    ]
   },
@@ -1412,6 +1721,19 @@ window.SHOES = {
       {
        "label": "크라프트지 선물 포장",
        "add": 0
+      }
+     ]
+    },
+    {
+     "name": "제작 기간",
+     "choices": [
+      {
+       "label": "7일 안 발송",
+       "add": 0
+      },
+      {
+       "label": "3일 안 발송, 먼저 문의(휴일 제외)",
+       "add": 20000
       }
      ]
     }
@@ -1481,6 +1803,19 @@ window.SHOES = {
        "add": 0
       }
      ]
+    },
+    {
+     "name": "제작 기간",
+     "choices": [
+      {
+       "label": "7일 안 발송",
+       "add": 0
+      },
+      {
+       "label": "3일 안 발송, 먼저 문의(휴일 제외)",
+       "add": 20000
+      }
+     ]
     }
    ],
    "season": "summer"
@@ -1509,7 +1844,22 @@ window.SHOES = {
    "sources": [
     "https://www.idus.com/v2/product/2f0e7b92-f98a-4c6c-831f-df6ea9d1b554"
    ],
-   "restock": true
+   "restock": true,
+   "options": [
+    {
+     "name": "제작 기간",
+     "choices": [
+      {
+       "label": "7일 안 발송",
+       "add": 0
+      },
+      {
+       "label": "3일 안 발송, 먼저 문의(휴일 제외)",
+       "add": 20000
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "camellia",
@@ -1537,7 +1887,22 @@ window.SHOES = {
    "sources": [
     "https://www.idus.com/v2/product/0b5ce7e8-fed4-4093-af9c-5877e371d4d7"
    ],
-   "restock": true
+   "restock": true,
+   "options": [
+    {
+     "name": "제작 기간",
+     "choices": [
+      {
+       "label": "7일 안 발송",
+       "add": 0
+      },
+      {
+       "label": "3일 안 발송, 먼저 문의(휴일 제외)",
+       "add": 20000
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "poppy",
@@ -1563,7 +1928,22 @@ window.SHOES = {
    "sources": [
     "https://www.idus.com/v2/product/4ec45809-dbf0-40c1-a31a-dd9c6a40090a"
    ],
-   "restock": true
+   "restock": true,
+   "options": [
+    {
+     "name": "제작 기간",
+     "choices": [
+      {
+       "label": "7일 안 발송",
+       "add": 0
+      },
+      {
+       "label": "3일 안 발송, 먼저 문의(휴일 제외)",
+       "add": 20000
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "chelsea",
@@ -1599,7 +1979,22 @@ window.SHOES = {
    "sources": [
     "https://smartstore.naver.com/bium4581/products/10079658648"
    ],
-   "team": "chelsea"
+   "team": "chelsea",
+   "options": [
+    {
+     "name": "제작 기간",
+     "choices": [
+      {
+       "label": "7일 안 발송",
+       "add": 0
+      },
+      {
+       "label": "3일 안 발송, 먼저 문의(휴일 제외)",
+       "add": 20000
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "chelsea-drogba",
@@ -1643,7 +2038,22 @@ window.SHOES = {
    "sources": [
     "https://smartstore.naver.com/bium4581/products/9522814949"
    ],
-   "team": "chelsea"
+   "team": "chelsea",
+   "options": [
+    {
+     "name": "제작 기간",
+     "choices": [
+      {
+       "label": "7일 안 발송",
+       "add": 0
+      },
+      {
+       "label": "3일 안 발송, 먼저 문의(휴일 제외)",
+       "add": 20000
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "chelsea-hazard",
@@ -1679,7 +2089,22 @@ window.SHOES = {
    "sources": [
     "https://smartstore.naver.com/bium4581/products/9522814949"
    ],
-   "team": "chelsea"
+   "team": "chelsea",
+   "options": [
+    {
+     "name": "제작 기간",
+     "choices": [
+      {
+       "label": "7일 안 발송",
+       "add": 0
+      },
+      {
+       "label": "3일 안 발송, 먼저 문의(휴일 제외)",
+       "add": 20000
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "manutd-beckham",
@@ -1736,6 +2161,19 @@ window.SHOES = {
       {
        "label": "추가함",
        "add": 40000
+      }
+     ]
+    },
+    {
+     "name": "제작 기간",
+     "choices": [
+      {
+       "label": "7일 안 발송",
+       "add": 0
+      },
+      {
+       "label": "3일 안 발송, 먼저 문의(휴일 제외)",
+       "add": 20000
       }
      ]
     }
@@ -1796,6 +2234,19 @@ window.SHOES = {
       {
        "label": "추가함",
        "add": 40000
+      }
+     ]
+    },
+    {
+     "name": "제작 기간",
+     "choices": [
+      {
+       "label": "7일 안 발송",
+       "add": 0
+      },
+      {
+       "label": "3일 안 발송, 먼저 문의(휴일 제외)",
+       "add": 20000
       }
      ]
     }
@@ -1860,6 +2311,19 @@ window.SHOES = {
        "add": 40000
       }
      ]
+    },
+    {
+     "name": "제작 기간",
+     "choices": [
+      {
+       "label": "7일 안 발송",
+       "add": 0
+      },
+      {
+       "label": "3일 안 발송, 먼저 문의(휴일 제외)",
+       "add": 20000
+      }
+     ]
     }
    ]
   },
@@ -1905,7 +2369,22 @@ window.SHOES = {
    "sources": [
     "https://smartstore.naver.com/bium4581/products/9627780666"
    ],
-   "team": "realmadrid"
+   "team": "realmadrid",
+   "options": [
+    {
+     "name": "제작 기간",
+     "choices": [
+      {
+       "label": "7일 안 발송",
+       "add": 0
+      },
+      {
+       "label": "3일 안 발송, 먼저 문의(휴일 제외)",
+       "add": 20000
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "ronaldo",
@@ -1959,6 +2438,19 @@ window.SHOES = {
       {
        "label": "추가함",
        "add": 40000
+      }
+     ]
+    },
+    {
+     "name": "제작 기간",
+     "choices": [
+      {
+       "label": "7일 안 발송",
+       "add": 0
+      },
+      {
+       "label": "3일 안 발송, 먼저 문의(휴일 제외)",
+       "add": 20000
       }
      ]
     }
@@ -2019,6 +2511,19 @@ window.SHOES = {
        "add": 40000
       }
      ]
+    },
+    {
+     "name": "제작 기간",
+     "choices": [
+      {
+       "label": "7일 안 발송",
+       "add": 0
+      },
+      {
+       "label": "3일 안 발송, 먼저 문의(휴일 제외)",
+       "add": 20000
+      }
+     ]
     }
    ]
   },
@@ -2074,6 +2579,19 @@ window.SHOES = {
       },
       {
        "label": "선택함",
+       "add": 20000
+      }
+     ]
+    },
+    {
+     "name": "제작 기간",
+     "choices": [
+      {
+       "label": "7일 안 발송",
+       "add": 0
+      },
+      {
+       "label": "3일 안 발송, 먼저 문의(휴일 제외)",
        "add": 20000
       }
      ]
@@ -2134,6 +2652,19 @@ window.SHOES = {
        "add": 30000
       }
      ]
+    },
+    {
+     "name": "제작 기간",
+     "choices": [
+      {
+       "label": "7일 안 발송",
+       "add": 0
+      },
+      {
+       "label": "3일 안 발송, 먼저 문의(휴일 제외)",
+       "add": 20000
+      }
+     ]
     }
    ]
   },
@@ -2168,7 +2699,22 @@ window.SHOES = {
    "sources": [
     "https://smartstore.naver.com/bium4581/products/9714595175"
    ],
-   "team": "barcelona"
+   "team": "barcelona",
+   "options": [
+    {
+     "name": "제작 기간",
+     "choices": [
+      {
+       "label": "7일 안 발송",
+       "add": 0
+      },
+      {
+       "label": "3일 안 발송, 먼저 문의(휴일 제외)",
+       "add": 20000
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "barcelona-messi",
@@ -2201,7 +2747,22 @@ window.SHOES = {
    "sources": [
     "https://smartstore.naver.com/bium4581/products/9714595175"
    ],
-   "team": "barcelona"
+   "team": "barcelona",
+   "options": [
+    {
+     "name": "제작 기간",
+     "choices": [
+      {
+       "label": "7일 안 발송",
+       "add": 0
+      },
+      {
+       "label": "3일 안 발송, 먼저 문의(휴일 제외)",
+       "add": 20000
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "barcelona-ronaldinho",
@@ -2234,7 +2795,22 @@ window.SHOES = {
    "sources": [
     "https://smartstore.naver.com/bium4581/products/9714595175"
    ],
-   "team": "barcelona"
+   "team": "barcelona",
+   "options": [
+    {
+     "name": "제작 기간",
+     "choices": [
+      {
+       "label": "7일 안 발송",
+       "add": 0
+      },
+      {
+       "label": "3일 안 발송, 먼저 문의(휴일 제외)",
+       "add": 20000
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "henry-black",
@@ -2275,7 +2851,22 @@ window.SHOES = {
    "sources": [
     "https://smartstore.naver.com/bium4581/products/8979400897"
    ],
-   "team": "arsenal"
+   "team": "arsenal",
+   "options": [
+    {
+     "name": "제작 기간",
+     "choices": [
+      {
+       "label": "7일 안 발송",
+       "add": 0
+      },
+      {
+       "label": "3일 안 발송, 먼저 문의(휴일 제외)",
+       "add": 20000
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "henry-highbury",
@@ -2318,7 +2909,22 @@ window.SHOES = {
    "sources": [
     "https://smartstore.naver.com/bium4581/products/8979400897"
    ],
-   "team": "arsenal"
+   "team": "arsenal",
+   "options": [
+    {
+     "name": "제작 기간",
+     "choices": [
+      {
+       "label": "7일 안 발송",
+       "add": 0
+      },
+      {
+       "label": "3일 안 발송, 먼저 문의(휴일 제외)",
+       "add": 20000
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "liverpool-vans",
@@ -2359,7 +2965,22 @@ window.SHOES = {
    "sources": [
     "https://smartstore.naver.com/bium4581/products/9883236573"
    ],
-   "team": "liverpool"
+   "team": "liverpool",
+   "options": [
+    {
+     "name": "제작 기간",
+     "choices": [
+      {
+       "label": "7일 안 발송",
+       "add": 0
+      },
+      {
+       "label": "3일 안 발송, 먼저 문의(휴일 제외)",
+       "add": 20000
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "mancity-aguero",
@@ -2390,7 +3011,22 @@ window.SHOES = {
    "sources": [
     "https://smartstore.naver.com/bium4581/products/9793115497"
    ],
-   "team": "mancity"
+   "team": "mancity",
+   "options": [
+    {
+     "name": "제작 기간",
+     "choices": [
+      {
+       "label": "7일 안 발송",
+       "add": 0
+      },
+      {
+       "label": "3일 안 발송, 먼저 문의(휴일 제외)",
+       "add": 20000
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "af1-lavender",
@@ -2438,6 +3074,21 @@ window.SHOES = {
    "sources": [
     "https://www.idus.com/v2/product/71dea85f-c174-4287-97e4-ce62e62921e9",
     "https://smartstore.naver.com/bium4581/products/9042836742"
+   ],
+   "options": [
+    {
+     "name": "제작 기간",
+     "choices": [
+      {
+       "label": "7일 안 발송",
+       "add": 0
+      },
+      {
+       "label": "3일 안 발송, 먼저 문의(휴일 제외)",
+       "add": 20000
+      }
+     ]
+    }
    ]
   },
   {
@@ -2485,6 +3136,21 @@ window.SHOES = {
    ],
    "sources": [
     "https://www.idus.com/v2/product/faa9b395-4173-4427-ac29-33ac0c0a54f0"
+   ],
+   "options": [
+    {
+     "name": "제작 기간",
+     "choices": [
+      {
+       "label": "7일 안 발송",
+       "add": 0
+      },
+      {
+       "label": "3일 안 발송, 먼저 문의(휴일 제외)",
+       "add": 20000
+      }
+     ]
+    }
    ]
   },
   {
@@ -2532,6 +3198,21 @@ window.SHOES = {
    ],
    "sources": [
     "https://www.idus.com/v2/product/7893e42e-4c07-45e9-a510-7648d8f310ee"
+   ],
+   "options": [
+    {
+     "name": "제작 기간",
+     "choices": [
+      {
+       "label": "7일 안 발송",
+       "add": 0
+      },
+      {
+       "label": "3일 안 발송, 먼저 문의(휴일 제외)",
+       "add": 20000
+      }
+     ]
+    }
    ]
   },
   {
@@ -2568,6 +3249,19 @@ window.SHOES = {
       {
        "label": "함",
        "add": 100000
+      }
+     ]
+    },
+    {
+     "name": "제작 기간",
+     "choices": [
+      {
+       "label": "7일 안 발송",
+       "add": 0
+      },
+      {
+       "label": "3일 안 발송, 먼저 문의(휴일 제외)",
+       "add": 20000
       }
      ]
     }
