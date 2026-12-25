@@ -8,7 +8,7 @@ window.SV=()=>B('저장').filter(b=>b.innerText.trim()=='저장'&&b.getBoundingC
 window.X=c=>c.querySelector('textarea:not([aria-hidden=true])');
 window.seq=()=>C().map((c,i)=>i+':'+(X(c)?X(c).value.slice(0,16).replace(/\n/g,' '):c.querySelector('img')?'[img]':'[line]')).join(' | ');
 window.HT='하루에 세 분의 주문만 받습니다';
-window.TX='한 분 한 분의 퀄리티를 위해서입니다. 한 켤레씩 처음부터 끝까지 손으로 작업하기 때문에 하루 세 분까지만 주문을 받고, 발송까지 7일을 잡습니다.\n\n오늘 주문이 마감됐다면 다음 날 다시 찾아 주세요.';
+window.TX='한 분 한 분의 퀄리티를 위해 하루 세 분만 주문을 받습니다. 발송까지 7일을 잡은 것도 같은 이유예요. 서두르지 않고 한 켤레씩 제대로 그려서, 주문 후 7일 안에 보내 드립니다.\\n\\n오늘 주문이 마감됐다면 다음 날 다시 찾아 주세요.';
 window.openD=async()=>{B('수정하기')[0].click();await U(()=>C().length>0,30000);await w(1500);return seq()};
 window.limit=async()=>{if(C().some(c=>X(c)&&X(c).value==HT))throw Error('already');
  let i=C().findIndex(c=>X(c)&&X(c).value.startsWith('받아 본 분들'));if(i<1)throw Error('no anchor '+i);const n=C().length;
