@@ -3,8 +3,8 @@
 window.DETAILS = {
  "common": {
   "ship": [
-   "제작과 발송",
-   "한 분 한 분의 퀄리티를 위해 하루 세 분만 주문을 받습니다. 발송까지 7일을 잡은 것도 같은 이유예요. 서두르지 않고 한 켤레씩 제대로 그려서, 주문 후 7일 안에 보내 드립니다. 주말과 공휴일을 뺀 3일 안에 발송이 필요하면 카카오톡으로 먼저 문의하신 뒤 제작 기간 옵션에서 골라 주세요. 추가금은 20,000원입니다."
+   "빠른 발송이 필요하다면",
+   "주말과 공휴일을 뺀 3일 안에 발송이 필요하면 카카오톡으로 먼저 문의하신 뒤 제작 기간 옵션에서 골라 주세요. 추가금은 20,000원입니다."
   ],
   "care": {
    "flower": [
@@ -157,7 +157,28 @@ window.DETAILS = {
     "",
     "13"
    ]
-  ]
+  ],
+  "make": [
+   "한 분 한 분, 손으로 그립니다",
+   "붓으로 한 켤레씩 직접 그리는 핸드메이드라 제작에 시간이 걸립니다. 한 분 한 분의 퀄리티를 위해 하루 세 분만 주문을 받고, 주문 후 7일 안에 발송해 드려요."
+  ],
+  "loop": {
+   "flower": [
+    "assets/d/cosmos/loop.mp4",
+    "assets/d/cosmos/loop.webp",
+    "영상은 코스모스 신발을 그리는 모습입니다."
+   ],
+   "draw": [
+    "assets/d/loop-draw.mp4",
+    "assets/d/loop-draw.webp",
+    "영상은 에어조던1에 그리는 모습입니다."
+   ],
+   "color": [
+    "assets/d/af1-lavender/loop.mp4",
+    "assets/d/af1-lavender/loop.webp",
+    "영상은 에어포스1 라벤더를 칠하는 모습입니다."
+   ]
+  }
  },
  "items": {
   "mum": {
@@ -489,8 +510,8 @@ window.DETAILS = {
     ]
    ],
    "v": [
-    "assets/d/cherry/make.mp4",
-    "assets/d/cherry/make-poster.webp"
+    "assets/d/cherry/paint.mp4",
+    "assets/d/cherry/paint.webp"
    ],
    "o": [
     "assets/d/cherry/opt.webp"
@@ -500,6 +521,10 @@ window.DETAILS = {
      "라인 색이나 꽃 색을 바꿀 수 있나요?",
      "네. 꽃 색은 추가금 없이 바꿔 드립니다. 나이키 라인을 칠하려면 핑크 옵션을 고르고 원하는 색을 요청 사항에 적어 주세요. 색에 따라 더 드는 돈은 없습니다. 정확한 색은 색상 이미지를 카카오톡 문의로 보내 주시는 것이 가장 좋습니다."
     ]
+   ],
+   "l": [
+    "assets/d/cherry/loop.mp4",
+    "assets/d/cherry/loop.webp"
    ]
   },
   "af1cherry": {
@@ -607,8 +632,8 @@ window.DETAILS = {
     ]
    ],
    "v": [
-    "assets/d/korea/make.mp4",
-    "assets/d/korea/make-poster.webp"
+    "assets/d/korea/paint.mp4",
+    "assets/d/korea/paint.webp"
    ],
    "o": [
     "assets/d/korea/opt.webp"
@@ -618,6 +643,10 @@ window.DETAILS = {
      "세 가지 말고 다른 색도 되나요?",
      "네, 추가금 없이 바꿔 드리고 안 되는 색은 없습니다. 디테일한 색을 원하시면 색상 이미지를 카카오톡 문의로 보내 주시는 것이 가장 정확합니다."
     ]
+   ],
+   "l": [
+    "assets/d/korea/loop.mp4",
+    "assets/d/korea/loop.webp"
    ]
   },
   "space": {
@@ -722,14 +751,18 @@ window.DETAILS = {
     ]
    ],
    "v": [
-    "assets/d/af1-lavender/make.mp4",
-    "assets/d/af1-lavender/make-poster.webp"
+    "assets/d/af1-lavender/paint.mp4",
+    "assets/d/af1-lavender/paint.webp"
    ],
    "q": [
     [
      "다른 색으로도 칠할 수 있나요?",
      "네, 추가금 없이 바꿔 드리고 안 되는 색은 없습니다. 디테일한 색을 원하시면 색상 이미지를 카카오톡 문의로 보내 주시는 것이 가장 정확합니다."
     ]
+   ],
+   "l": [
+    "assets/d/af1-lavender/loop.mp4",
+    "assets/d/af1-lavender/loop.webp"
    ]
   },
   "af1-skyblue": {
@@ -780,14 +813,18 @@ window.DETAILS = {
     ]
    ],
    "v": [
-    "assets/d/af1-skyblue/make.mp4",
-    "assets/d/af1-skyblue/make-poster.webp"
+    "assets/d/af1-skyblue/paint.mp4",
+    "assets/d/af1-skyblue/paint.webp"
    ],
    "q": [
     [
      "다른 색으로도 칠할 수 있나요?",
      "네, 추가금 없이 바꿔 드리고 안 되는 색은 없습니다. 디테일한 색을 원하시면 색상 이미지를 카카오톡 문의로 보내 주시는 것이 가장 정확합니다."
     ]
+   ],
+   "l": [
+    "assets/d/af1-skyblue/loop.mp4",
+    "assets/d/af1-skyblue/loop.webp"
    ]
   },
   "af1-pink": {
@@ -1070,8 +1107,8 @@ window.DETAILS = {
     ]
    ],
    "v": [
-    "assets/d/couple/make.mp4",
-    "assets/d/couple/make-poster.webp"
+    "assets/d/couple/paint.mp4",
+    "assets/d/couple/paint.webp"
    ],
    "o": [
     "assets/d/couple/g1.webp",
@@ -1084,6 +1121,10 @@ window.DETAILS = {
      "그림 색을 바꿀 수 있나요?",
      "네, 추가금 없이 바꿔 드리고 안 되는 색은 없습니다. 디테일한 색을 원하시면 색상 이미지를 카카오톡 문의로 보내 주시는 것이 가장 정확합니다."
     ]
+   ],
+   "l": [
+    "assets/d/couple/loop.mp4",
+    "assets/d/couple/loop.webp"
    ]
   },
   "carnation": {
@@ -1266,8 +1307,12 @@ window.DETAILS = {
    ],
    "oc": "안쪽 옆면에서 '라인만'을 골랐을 때 모습",
    "v": [
-    "assets/d/cosmos/make.mp4",
-    "assets/d/cosmos/make-poster.webp"
+    "assets/d/cosmos/paint.mp4",
+    "assets/d/cosmos/paint.webp"
+   ],
+   "l": [
+    "assets/d/cosmos/loop.mp4",
+    "assets/d/cosmos/loop.webp"
    ]
   },
   "gerrard": {

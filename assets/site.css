@@ -1012,7 +1012,11 @@ footer .biz a { color: inherit; text-decoration: underline; font-size: 11px; }
 .dt-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 32px; }
 .dt-steps img { aspect-ratio: 5 / 4; object-fit: cover; margin-bottom: 16px; }
 .dt-steps h3, .dt-steps p { padding: 0 var(--gutter); }
-.dt .dt-vid { width: min(100%, 420px); aspect-ratio: 5 / 8; margin: 0 auto 40px; background: var(--grey-1); }
+.dt-make { margin-bottom: 56px; background: var(--grey-1); }
+.dt-make video { aspect-ratio: 1 / 1; object-fit: cover; }
+.dt-make > div { padding: 28px var(--gutter) 32px; }
+.dt .dt-make h3 { font-size: 20px; }
+.dt .dt-src { font-size: 12px; margin-top: 14px; }
 .dt-opt { display: grid; gap: 32px; padding: 0 var(--gutter); max-width: 640px; margin: 0 auto; }
 .dt .dt-cap { text-align: center; }
 .dt-two { display: grid; gap: 32px; margin-top: 72px; padding: 32px var(--gutter); background: var(--grey-1); }
@@ -1024,6 +1028,8 @@ footer .biz a { color: inherit; text-decoration: underline; font-size: 11px; }
 .dt-size tbody th { font-weight: 600; }
 @media (min-width: 760px) {
   .dt { padding: 88px 24px 40px; }
+  .dt-make { display: grid; grid-template-columns: 1fr 1fr; align-items: center; margin-bottom: 72px; }
+  .dt-make > div { padding: 48px; }
   .dt-top { max-width: 760px; margin: 0 auto 72px; }
   .dt-row { display: grid; grid-template-columns: 3fr 2fr; align-items: center; margin-bottom: 40px; }
   .dt-row > div { padding: 0 0 0 48px; }
