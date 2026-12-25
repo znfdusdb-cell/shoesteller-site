@@ -35,9 +35,12 @@
   var avg = RV.length ? (RV.reduce(function (s, r) { return s + (+r.rating || 0); }, 0) / RV.length).toFixed(1) : '';
   var ico = function (d) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>'; };
   var acc = function (k, body) { return '<details><summary>' + k + '</summary><div>' + body + '</div></details>'; };
+  /* 그리는 영상이 있는 작품은 사진첩 맨 앞에 영상을 둔다 */
+  var VID = (((window.DETAILS || {}).items || {})[p.id] || {}).v;
+  var vid = function (cls) { return '<video' + (cls ? ' class="' + cls + '"' : '') + ' muted loop playsinline preload="none" poster="' + VID[1] + '" src="' + VID[0] + '" aria-label="신발에 그리는 영상"></video>'; };
   $('#pd').innerHTML =
-    '<div class="pdm-gal" id="gal">' + p.photos.map(function (ph, i) { return '<div class="pdm-ph" role="button" tabindex="0" aria-label="사진 ' + (i + 1) + ' 크게 보기"><img class="' + fit + '" src="' + ph + '" alt="' + p.name + ' 사진 ' + (i + 1) + '"' + (i ? ' loading="lazy"' : '') + B.posAttr(p, i) + '></div>'; }).join('') + '</div>' +
-    (p.photos.length > 1 ? '<div class="pdm-dots" id="gdots">' + p.photos.map(function (x, i) { return '<i' + (i ? '' : ' class="on"') + '></i>'; }).join('') + '</div>' : '') +
+    '<div class="pdm-gal" id="gal">' + (VID ? '<div class="pdm-mv">' + vid() + '</div>' : '') + p.photos.map(function (ph, i) { return '<div class="pdm-ph" role="button" tabindex="0" aria-label="사진 ' + (i + 1) + ' 크게 보기"><img class="' + fit + '" src="' + ph + '" alt="' + p.name + ' 사진 ' + (i + 1) + '"' + (i ? ' loading="lazy"' : '') + B.posAttr(p, i) + '></div>'; }).join('') + '</div>' +
+    (p.photos.length > 1 || VID ? '<div class="pdm-dots" id="gdots">' + (VID ? [0] : []).concat(p.photos).map(function (x, i) { return '<i' + (i ? '' : ' class="on"') + '></i>'; }).join('') + '</div>' : '') +
     '<div class="pdm-info"><div class="pdm-in">' +
       (p.isNew ? '<span class="pdm-new">NEW</span>' : '') +
       '<h1>' + B.nameOf(p) + '</h1>' +
@@ -64,11 +67,20 @@
   $('#size-sel').onchange = function () { pick(this.value ? +this.value : null); };
   function need() { if (!size) { $('#msg').textContent = B.t('pd.pick'); return false; } return true; }
   var opts = (p.options || []).map(function (g, gi) { return [gi, 0]; });
-  $$('.pdm-opts').forEach(function (box) { var gi = +box.getAttribute('data-g'); $$('button', box).forEach(function (b) { b.onclick = function () { opts[gi] = [gi, +b.getAttribute('data-c')]; var ch = p.options[gi].choices[opts[gi][1]]; if (ch.photo != null) { var im = $('#gal img'); im.src = p.photos[ch.photo]; im.removeAttribute('style'); $('#gal').scrollLeft = 0; if (innerWidth >= 760 && $('#gal').getBoundingClientRect().top < 0) scrollTo({ top: 0, behavior: 'smooth' }); } $$('button', box).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); $('#price').textContent = B.won(p.price + B.optAdd(p, opts)); }; }); });
+  $$('.pdm-opts').forEach(function (box) { var gi = +box.getAttribute('data-g'); $$('button', box).forEach(function (b) { b.onclick = function () { opts[gi] = [gi, +b.getAttribute('data-c')]; var ch = p.options[gi].choices[opts[gi][1]]; if (ch.photo != null) { var im = $('#gal img'); im.src = p.photos[ch.photo]; im.removeAttribute('style'); $('#gal').scrollLeft = im.parentNode.offsetLeft - $('#gal').offsetLeft; if (innerWidth >= 760 && (VID || $('#gal').getBoundingClientRect().top < 0)) scrollTo({ top: VID ? im.getBoundingClientRect().top + scrollY - 80 : 0, behavior: 'smooth' }); } $$('button', box).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); $('#price').textContent = B.won(p.price + B.optAdd(p, opts)); }; }); });
   $('#add').onclick = function () { if (!need()) return; B.addToCart(p.id, size, 1, opts.slice()); B.openCart(); };
   $('#buy').onclick = function () { if (!need()) return; B.addToCart(p.id, size, 1, opts.slice()); location.href = 'checkout.html'; };
   var g = $('#gal');
   if ($('#gdots')) g.addEventListener('scroll', function () { var k = Math.round(g.scrollLeft / g.clientWidth); $$('#gdots i').forEach(function (d, i) { d.classList.toggle('on', i === k); }); });
+
+  /* 영상은 화면에 보일 때만 돈다. 움직임 줄이기를 켠 폰에서는 눌러서 본다 */
+  setTimeout(function () {
+    var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    $$('#gal video, #detail video').forEach(function (v) {
+      if (calm || !('IntersectionObserver' in window)) { v.controls = true; return; }
+      new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { var q = v.play(); if (q) q.catch(function (x) { if (x.name === 'NotAllowedError') v.controls = true; }); } else v.pause(); }); }, { threshold: .3 }).observe(v);
+    });
+  }, 0);
 
   /* 사진 크게 보기: 한 번 누르면 누른 자리를 가운데로 크게, 다시 누르면 닫힌다 */
   function look(el, fx, fy) {
@@ -105,16 +117,13 @@
     var step = function (s, i) { return '<li>' + pic(s[0]) + '<h3>' + (i + 1) + '. ' + s[1] + '</h3><p>' + s[2] + '</p></li>'; };
     $('#detail').innerHTML =
       pic(d.w, 'dt-top') + d.f.map(row).join('') +
-      head('제작 과정') + pic(d.s, 'dt-mid') + (d.v ? '<video class="dt-vid" muted loop playsinline preload="none" poster="' + d.v[1] + '" src="' + d.v[0] + '" aria-label="신발에 그리는 영상"></video>' : '') + '<ol class="dt-steps' + (d.p.some(function (s) { return s[0]; }) ? '' : ' txt') + '">' + d.p.map(step).join('') + '</ol>' +
+      head('제작 과정') + pic(d.s, 'dt-mid') + (d.v ? vid('dt-vid') : '') + '<ol class="dt-steps' + (d.p.some(function (s) { return s[0]; }) ? '' : ' txt') + '">' + d.p.map(step).join('') + '</ol>' +
       (d.o ? head('옵션 안내') + '<div class="dt-opt' + (d.o.length > 1 ? ' many' : '') + '">' + d.o.map(function (o) { return pic(o); }).join('') + '</div>' + (d.oc ? '<p class="dt-cap">' + d.oc + '</p>' : '') : '') +
       '<div class="dt-two">' + [K.ship, K.care[d.k]].map(function (x) { return '<div><h3>' + x[0] + '</h3><p>' + x[1] + '</p></div>'; }).join('') + '</div>' +
       head('자주 묻는 질문') + '<div class="faq pdm-acc">' + (table ? acc('사이즈 표', table) : '') + qs.map(function (x) { return acc(x[0], '<p>' + x[1] + '</p>'); }).join('') + '</div>' +
       '<div class="dt-by"><h3>' + K.artist[0] + '</h3><p>' + K.artist[1] + '</p></div>';
     $('#detail').hidden = false;
     /* 영상은 화면에 들어왔을 때만 불러와 튼다 */
-    var v = $('#detail video');
-    if (v && 'IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { var q = v.play(); if (q) q.catch(function () { v.controls = true; }); } else v.pause(); }); }, { threshold: .3 }).observe(v);
-    else if (v) v.controls = true;
   })();
 
   var more = S.products.filter(function (x) { return x.id !== p.id && (x.cat === p.cat || x.base === p.base); }).slice(0, 8);
