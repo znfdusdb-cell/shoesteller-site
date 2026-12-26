@@ -3950,76 +3950,68 @@ window.SHOES = {
    "FAQ"
   ],
   "mk.0h": [
-    "흰 신발 한 켤레에서 시작합니다",
-    "It starts with a plain white pair"
+    "처음엔 모두 같은 신발입니다",
+    "Every pair starts out the same"
   ],
   "mk.0p": [
-    "한 켤레가 완성되기까지의 제작 과정입니다.",
-    "How one pair is made, step by step."
+    "흰 에어포스 한 켤레가 단 한 사람의 신발이 되는 과정입니다.",
+    "This is how a plain white Air Force 1 becomes one person’s own."
   ],
   "mk.1h": [
-    "표면 손질",
-    "Preparing the surface"
+    "먼저, 코팅을 벗깁니다",
+    "First, the coating comes off"
   ],
   "mk.1p": [
-    "물감이 잘 붙도록 먼저 깨끗이 닦습니다.",
-    "Cleaned first, so the paint holds."
+    "건너뛰어도 겉모습은 같습니다. 하지만 금방 지워집니다. 내 것은 보이지 않는 곳부터 다르게 만듭니다.",
+    "Skip it and the shoe looks the same, but the paint soon wears off. Making it yours begins where no one looks."
   ],
   "mk.2h": [
-    "꽃 자리 잡기",
-    "Placing the flowers"
+    "좋아하는 것을 그립니다",
+    "We paint what you love"
   ],
   "mk.2p": [
-    "필름을 붙이고, 꽃이 들어갈 자리만 오려 냅니다.",
-    "We lay down film and cut out only where the flowers will go."
+    "무엇을 그릴지는 신을 사람의 취향이 정합니다. 우리는 그 취향을 신발 위에 옮깁니다.",
+    "Your taste decides what goes on the shoe. We are here to bring it onto the leather."
   ],
   "mk.3h": [
-    "색 올리기",
-    "Laying the colour"
+    "꽃잎은 한 장씩",
+    "One petal at a time"
   ],
   "mk.3p": [
-    "오려 낸 자리에 바탕색을 얇게 올립니다.",
-    "A thin base colour goes into the open shape."
+    "이 신발의 꽃잎은 서른일곱 장입니다. 가치는 처음부터 있는 것이 아니라, 하나씩 만들어 가는 것이라 믿습니다.",
+    "There are thirty-seven petals on this shoe. We believe value isn’t there from the start. It is made, one by one."
   ],
   "mk.4h": [
-    "필름 떼기",
-    "Peeling the film"
+    "신고 걸어 보고 고른 물감",
+    "Paint chosen by walking in it"
   ],
   "mk.4p": [
-    "색이 마르면 필름을 천천히 떼어 냅니다.",
-    "Once dry, the film comes off slowly."
+    "여러 물감으로 칠한 신발을 신고 매일 5,000보씩 걸었습니다. 그중 가장 오래 버틴 물감으로 그립니다.",
+    "We wore test pairs for 5,000 steps a day and kept the paint that lasted longest."
   ],
   "mk.5h": [
-    "꽃잎 한 장씩",
-    "Petal by petal"
+    "선 하나하나",
+    "Line by line"
   ],
   "mk.5p": [
-    "꽃잎의 결과 테두리, 꽃술과 가지를 붓으로 그립니다.",
-    "Veins, outlines, stamens and stems, all by brush."
+    "꽃잎마다 테두리를 두르고, 결을 긋고, 꽃술을 찍습니다. 선이 더해질수록 하나뿐인 신발에 가까워집니다.",
+    "Each petal gets its outline, its veins and its stamens. With every line it comes closer to being one of a kind."
   ],
   "mk.6h": [
-    "이름 새기기",
-    "Adding the name"
+    "다시 코팅을 입힙니다",
+    "Then the coating goes back on"
   ],
   "mk.6p": [
-    "이니셜이나 날짜를 손으로 적습니다.",
-    "Initials or a date, written by hand."
-  ],
-  "mk.7h": [
-    "코팅과 건조",
-    "Coating and drying"
-  ],
-  "mk.7p": [
-    "그림 위를 코팅하고 충분히 말립니다.",
-    "The painting is coated and left to dry fully."
+    "벗기고, 그리고, 다시 덮습니다. 셋 중 하나도 빼지 않습니다.",
+    "Strip, paint, seal. We never leave one out."
   ],
   "mk.8h": [
-    "한 켤레 완성",
-    "One finished pair"
+    "내 이야기를 신다",
+    "Wear your own story"
   ],
   "mk.8p": [
-    "한 분 한 분의 완성도를 위해 하루 세 분만 주문받고, 7일 안에 보내 드립니다.",
-    "We take only three orders a day to do each one properly, and ship within 7 days."
+    "나만의 신발은 나의 것을 만들어 가는 첫걸음입니다. 한 분 한 분의 퀄리티를 위해 하루 세 분만 받고, 7일 안에 보내 드립니다.",
+    "A shoe of your own is the first step toward making things yours. To give each pair full care, we take three orders a day and ship within 7 days."
   ],
   "mk.skip": [
     "건너뛰기",
