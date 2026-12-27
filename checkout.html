@@ -24,12 +24,13 @@
         <div class="addr3"><label><span>우편번호</span><input id="f-zip" inputmode="numeric" maxlength="5" placeholder="5자리" autocomplete="postal-code"></label><label><span data-t="co.addr"></span><input id="f-addr" required autocomplete="address-line1" placeholder="도로명 주소"></label></div>
         <label><span>상세 주소</span><input id="f-addr2" autocomplete="address-line2" placeholder="동·호수"></label>
         <label><span>웰컴 쿠폰 <small style="color:var(--grey-3)">(있으면 · 예: ST-AB3D9K)</small></span><input id="f-coupon" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ST-"></label>
-        <label><span data-t="co.note"></span><textarea id="f-note" placeholder="예: 왼쪽은 벚꽃, 오른쪽은 강아지 얼굴. 사진은 카톡으로 보낼게요."></textarea></label>
+        <label><span data-t="co.note"></span><textarea id="f-note" maxlength="200" placeholder="예: 왼쪽은 벚꽃, 오른쪽은 강아지 얼굴. 사진은 카톡으로 보낼게요."></textarea></label>
         <div><span class="lbl" data-t="co.pay"></span>
           <div class="pay" style="margin-top:8px">
             <label><input type="radio" name="pay" value="npay" id="pay-npay"><span><b class="npay"><span class="mark">N pay</span>네이버페이</b><small id="npay-note">네이버 아이디로 카드·포인트 결제</small></span></label>
-            <label><input type="radio" name="pay" value="bank" checked><span><b>계좌이체</b><small>주문서를 보내 주시면 확인 후 계좌를 알려 드려요. 수수료 없음.</small></span></label>
+            <label><input type="radio" name="pay" value="bank" checked><span><b>계좌이체</b><small>주문하시면 비움이 확인하고 계좌를 알려 드려요. 수수료 없음.</small></span></label>
           </div></div>
+        <label class="check" id="agree-row"><input type="checkbox" id="agree"><span><b>[필수]</b> 개인정보 수집·이용 동의: 주문 확인과 배송을 위해 이름·연락처·이메일·주소를 받아요. <a href="privacy.html">처리방침 보기</a></span></label>
         <button class="btn wide" type="submit" id="send">주문하기</button>
         <p class="msg" id="co-msg" style="font-size:13px;color:var(--grey-3)"></p>
       </form>
@@ -90,16 +91,33 @@
   $('#co-form').addEventListener('submit', function (e) {
     e.preventDefault();
     if (document.querySelector('input[name=pay]:checked').value === 'npay' && SDK) return payNaver();
+    if (!cart.length) return;
+    var tel = $('#f-phone').value.replace(/\D/g, '');
+    if (!/^010\d{8}$/.test(tel)) { $('#co-msg').textContent = '연락처를 010-0000-0000 형식으로 적어 주세요.'; $('#f-phone').focus(); return; }
+    if (!$('#agree').checked) { $('#co-msg').textContent = '개인정보 동의에 체크해 주셔야 주문할 수 있어요.'; $('#agree').focus(); return; }
     var lines = ['[슈즈텔러 주문서]', '이름: ' + $('#f-name').value, '연락처: ' + $('#f-phone').value, '이메일: ' + $('#f-email').value, '주소: (' + $('#f-zip').value + ') ' + $('#f-addr').value + ' ' + $('#f-addr2').value, ''];
     cart.forEach(function (c) { var p = B.byId(c.id); lines.push('- ' + p.name + ' / ' + c.size + B.optLines(p, c.opts).map(function (x) { return ' / ' + x; }).join('') + ' / ' + c.qty + '켤레 / ' + B.won(B.unitPrice(c) * c.qty)); });
     if (coupon()) lines.push('쿠폰: ' + coupon() + (disc() ? ' (−' + B.won(disc()) + ')' : ''));
     lines.push('배송비: ' + (shipFee() ? B.won(shipFee()) : '무료'), '합계: ' + B.won(total), '결제: 계좌이체(확인 후 안내)', '요청: ' + ($('#f-note').value || '없음'));
     var text = lines.join('\n');
     var orders = JSON.parse(localStorage.getItem('bium_orders') || '[]'); orders.push({ at: new Date().toISOString(), text: text }); localStorage.setItem('bium_orders', JSON.stringify(orders));
-    function show() { var ta = document.createElement('textarea'); ta.value = text; ta.readOnly = true; ta.style.minHeight = '180px'; $('#co-form').appendChild(ta); }
-    function go(copied) { $('#co-msg').innerHTML = (copied ? B.t('co.done') : '아래 주문서를 복사해서 카카오톡에 붙여 넣어 주세요.') + ' <a href="' + S.KAKAO + '" target="_blank" rel="noopener">' + B.t('foot.8') + ' →</a>'; if (!copied) show(); $('#send').disabled = true; B.clearCart(); }
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { go(true); }, function () { go(false); });
-    else go(false);
+    /* 주문서는 서버로 바로 들어간다(예약·문의와 같은 접수함). 서버가 못 받거나 내용이 접수 칸(500자)보다 길면 예전처럼 카카오톡에 붙여 넣기 */
+    var LIMIT = 500, msg = lines.slice(4).filter(Boolean).join('\n'), first = B.byId(cart[0].id);
+    var body = { type: 'premium', design: 'existing', shoe: '[주문서] ' + first.name + (cart.length > 1 ? ' 외 ' + (cart.length - 1) + '개' : ''), size: String(cart[0].size), feel: '', date: '', people: '', message: msg, name: $('#f-name').value.trim(), phone: tel.slice(0, 3) + '-' + tel.slice(3, 7) + '-' + tel.slice(7), source: '', agree_required: true, marketing_opt_in: false, website: '' };
+    function kakao(copied) {
+      $('#co-msg').innerHTML = (copied ? B.t('co.done') : '아래 주문서를 복사해서 카카오톡에 붙여 넣어 주세요.') + ' <a href="' + S.KAKAO + '" target="_blank" rel="noopener">' + B.t('foot.8') + ' →</a>';
+      if (!copied) { var ta = document.createElement('textarea'); ta.value = text; ta.readOnly = true; ta.style.minHeight = '180px'; $('#co-form').appendChild(ta); }
+      B.clearCart();
+    }
+    function copy() { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { kakao(true); }, function () { kakao(false); }); else kakao(false); }
+    $('#send').disabled = true;
+    if (msg.length > LIMIT) return copy();
+    $('#co-msg').textContent = '주문서를 보내는 중이에요…';
+    B.send('apply', body, text, function (r) {
+      if (r.via !== 'server') return kakao(r.copied);
+      $('#co-msg').innerHTML = '<b>주문서를 받았어요.</b> 비움이 확인하고 적어 주신 번호로 계좌를 알려 드릴게요. 그림에 쓸 사진이 있으면 <a href="' + S.KAKAO + '" target="_blank" rel="noopener">카카오톡으로 보내 주세요 →</a>';
+      B.clearCart();
+    });
   });
 })();
 </script>
