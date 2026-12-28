@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /admin.html
+Disallow: /account.html
+Disallow: /checkout.html
+
+Sitemap: https://biumstudio.com/sitemap.xml

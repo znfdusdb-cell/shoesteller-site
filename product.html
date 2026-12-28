@@ -27,9 +27,21 @@
   var S = window.SHOES, B = window.BIUM, C = S.CONTENT;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
-  var id = new URLSearchParams(location.search).get('id');
-  var p = B.byId(id) || S.products[0];
-  document.title = p.name + ' — BIUM';
+  /* shoes/<작품>.html(검색용 고정 주소)은 window.PID로, 예전 주소는 ?id= 로 작품을 고른다 */
+  var id = window.PID || new URLSearchParams(location.search).get('id');
+  var p = B.byId(id);
+  if (!p) { if (id) { location.replace('shop.html'); return; } p = S.products[0]; }
+  if (!window.PID) document.title = p.name + ' — BIUM';
+  /* 검색엔진용 상품 정보. 값이 바뀌면 같이 바뀌도록 products.js에서 바로 읽는다 */
+  (function () {
+    var site = 'https://biumstudio.com/', url = site + B.urlOf(p), j = document.createElement('script');
+    if (!$('link[rel=canonical]')) { var c = document.createElement('link'); c.rel = 'canonical'; c.href = url; document.head.appendChild(c); }
+    j.type = 'application/ld+json';
+    j.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: p.desc, sku: p.id,
+      image: p.photos.slice(0, 4).map(function (x) { return site + x; }), url: url,
+      offers: { '@type': 'Offer', url: url, priceCurrency: 'KRW', price: p.price, availability: 'https://schema.org/' + (B.allOut(p) ? 'OutOfStock' : 'InStock') } });
+    document.head.appendChild(j);
+  })();
   var fit = p.fit === 'contain' ? 'contain' : '', size = null;
   var RV = ((window.REVIEWS || {})[p.id] || []).slice().sort(function (a, b) { return (b.date || '') < (a.date || '') ? -1 : 1; });
   var avg = RV.length ? (RV.reduce(function (s, r) { return s + (+r.rating || 0); }, 0) / RV.length).toFixed(1) : '';
@@ -48,7 +60,7 @@
       '<h1>' + B.nameOf(p) + '</h1>' +
       '<p class="pdm-desc" id="desc">' + p.desc + '</p><button class="ulink" type="button" id="more-desc" data-t="pd.readmore"></button>' +
       '<p class="pdm-price" id="price">' + B.won(p.price) + '</p>' +
-      '<p class="pdm-sub">' + p.sub + (RV.length ? ' · <a class="ulink" href="#reviews">후기 ' + RV.length + '개 · ★ ' + avg + '</a>' : p.reviews ? ' · 아이디어스 후기 ' + p.reviews + '개' : '') + '</p>' +
+      '<p class="pdm-sub">' + p.sub + (RV.length ? ' · <a class="ulink" href="' + location.pathname + location.search + '#reviews">후기 ' + RV.length + '개 · ★ ' + avg + '</a>' : p.reviews ? ' · 아이디어스 후기 ' + p.reviews + '개' : '') + '</p>' +
       (p.options || []).map(function (g, gi) { return '<p class="pdm-lbl">' + g.name + '</p><div class="pdm-opts" data-g="' + gi + '">' + g.choices.map(function (c, ci) { return '<button type="button" data-c="' + ci + '" aria-pressed="' + (ci ? 'false' : 'true') + '">' + c.label + (c.add ? ' <small>+' + B.won(c.add) + '</small>' : '') + '</button>'; }).join('') + '</div>'; }).join('') +
       '<p class="pdm-lbl"><span data-t="pd.size"></span>:</p>' +
       '<div class="pdm-sizes" id="sizes">' + B.sizesOf(p).map(function (x) { return '<button type="button" data-size="' + x.z + '" aria-pressed="false"' + (x.out ? ' disabled class="out" title="품절"' : '') + '>' + x.z + '</button>'; }).join('') + '</div>' +
