@@ -28,6 +28,8 @@
     try { navigator.sendBeacon(base + '/s-api/shoesteller/hit', JSON.stringify({ p: location.pathname, r: document.referrer || '', h: location.host, u: q.get('utm_source') || SRC.utm_source || '' })); } catch (e) {}
   })();
   var won = function (n) { return Number(n).toLocaleString('ko-KR') + '원'; };
+  /* 작품 주소. 아직 페이지가 안 만들어진 새 작품은 404.html이 product.html?id= 로 넘긴다 */
+  var urlOf = function (p) { return 'shoes/' + p.id + '.html'; };
   var byId = function (id) { return S.products.filter(function (p) { return p.id === id; })[0]; };
 
   /* 언어 */
@@ -74,7 +76,7 @@
   var nm = function (x) { return LANG === 'en' ? x.en : x.ko; };
   var shoeCell = function (href, k, name) { return '<a class="mcell" href="' + href + '">' + LINE(k) + '<span>' + name + '</span></a>'; };
   var headerHtml =
-    '<a class="skip" href="#main">본문으로 건너뛰기</a>' +
+    '<a class="skip" href="' + location.pathname + location.search + '#main">본문으로 건너뛰기</a>' +
     '<header class="top"><div class="bar">' +
       '<div class="left"><button class="ico" type="button" aria-label="메뉴 열기" id="open-menu">' + svgIcon('menu') + '</button></div>' +
       '<a class="brand" href="index.html" aria-label="BIUM 처음으로"><img src="assets/brand/logo-black-160.png" alt=""><span class="wordmark">BIUM</span></a>' +
@@ -196,7 +198,7 @@
     if (!cart.length) { body.innerHTML = '<p class="empty">' + t('cart.empty') + '</p>'; return; }
     body.innerHTML = cart.map(function (c, i) {
       var p = byId(c.id); if (!p) return '';
-      return '<div class="cart-item"><a href="product.html?id=' + p.id + '"><img src="' + optPhoto(p, c.opts) + '" alt=""' + (optPhoto(p, c.opts) === p.photos[0] ? posAttr(p, 0) : '') + '></a><div><b>' + nameOf(p) + '</b><span class="price">' + won(unitPrice(c) * c.qty) + '</span><span class="meta">' + t('cart.size') + ': ' + c.size + optLines(p, c.opts).map(function (x) { return '<br>' + x; }).join('') + '</span><div class="qrow"><div class="qty"><button type="button" data-q="-1" data-i="' + i + '" aria-label="빼기">−</button><span>' + c.qty + '</span><button type="button" data-q="1" data-i="' + i + '" aria-label="더하기">+</button></div><button class="rm" type="button" data-rm="' + i + '" data-t="cart.rm"></button></div></div></div>';
+      return '<div class="cart-item"><a href="' + urlOf(p) + '"><img src="' + optPhoto(p, c.opts) + '" alt=""' + (optPhoto(p, c.opts) === p.photos[0] ? posAttr(p, 0) : '') + '></a><div><b>' + nameOf(p) + '</b><span class="price">' + won(unitPrice(c) * c.qty) + '</span><span class="meta">' + t('cart.size') + ': ' + c.size + optLines(p, c.opts).map(function (x) { return '<br>' + x; }).join('') + '</span><div class="qrow"><div class="qty"><button type="button" data-q="-1" data-i="' + i + '" aria-label="빼기">−</button><span>' + c.qty + '</span><button type="button" data-q="1" data-i="' + i + '" aria-label="더하기">+</button></div><button class="rm" type="button" data-rm="' + i + '" data-t="cart.rm"></button></div></div></div>';
     }).join('');
     applyLang(body);
     $$('[data-q]', body).forEach(function (b) { b.addEventListener('click', function () { var i = +b.getAttribute('data-i'); cart[i].qty = Math.max(1, cart[i].qty + (+b.getAttribute('data-q'))); saveCart(); }); });
@@ -232,16 +234,16 @@
     var cls = p.fit === 'contain' ? 'contain' : '';
     var alt = p.photos[1] ? '<img class="alt ' + cls + '" src="' + p.photos[1] + '" alt="" loading="lazy"' + posAttr(p, 1) + '>' : '';
     return '<article class="card" data-id="' + p.id + '" data-cat="' + p.cat + '" data-base="' + p.base + '">' +
-      '<a class="ph" href="product.html?id=' + p.id + '">' + (p.isNew ? '<span class="badge">New</span>' : '') +
+      '<a class="ph" href="' + urlOf(p) + '">' + (p.isNew ? '<span class="badge">New</span>' : '') +
         '<img class="' + cls + '" src="' + p.photos[0] + '" alt="' + p.name + '" loading="lazy"' + posAttr(p, 0) + '>' + alt + '</a>' +
       '<button type="button" class="qadd" data-qa="' + p.id + '" aria-label="' + p.name + ' 사이즈 골라 담기"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>' +
-      '<a class="meta" href="product.html?id=' + p.id + '"><span class="nm">' + nameOf(p) + '</span><span class="price">' + won(p.price) + '</span></a></article>';
+      '<a class="meta" href="' + urlOf(p) + '"><span class="nm">' + nameOf(p) + '</span><span class="price">' + won(p.price) + '</span></a></article>';
   }
   function quickAdd(id) {
     var p = byId(id); if (!p) return;
     $('#qa-body').innerHTML = '<div class="qa-ph"><img src="' + p.photos[0] + '" alt="" class="' + (p.fit === 'contain' ? 'contain' : '') + '"' + posAttr(p, 0) + '></div><p class="qa-name">' + nameOf(p) + '</p><p class="qa-price price">' + won(p.price) + '</p>' +
       '<div class="qa-opt"><label for="qa-size">사이즈 (mm)</label><select id="qa-size"><option value="">사이즈를 골라 주세요</option>' + sizeOpts(p) + '</select>' +
-      '<button class="btn wide" type="button" id="qa-go" disabled>사이즈를 골라 주세요</button><a class="link" href="product.html?id=' + p.id + '">자세히 보기</a></div>';
+      '<button class="btn wide" type="button" id="qa-go" disabled>사이즈를 골라 주세요</button><a class="link" href="' + urlOf(p) + '">자세히 보기</a></div>';
     var sel = $('#qa-size'), go = $('#qa-go');
     sel.addEventListener('change', function () { go.disabled = !sel.value; go.textContent = sel.value ? t('pd.add') : '사이즈를 골라 주세요'; });
     go.addEventListener('click', function () { addToCart(p.id, +sel.value, 1); close('qa-sheet'); });
@@ -305,5 +307,5 @@
       .then(function (j) { clearTimeout(timer); if (j && j.ok && j.collecting !== false) done({ via: 'server', data: j }); else viaKakao(); })
       .catch(function () { clearTimeout(timer); viaKakao(); });
   }
-  window.BIUM = { setUser: function (u) { user = u; store.set('bium_user', u); renderUser(); }, send: send, src: function () { return hasSrc() ? SRC : null; }, KAKAO: S.KAKAO, t: t, lang: function () { return LANG; }, applyLang: applyLang, won: won, byId: byId, cardHtml: cardHtml, posAttr: posAttr, sizesOf: sizesOf, sizeOpts: sizeOpts, allOut: allOut, api: api, addToCart: addToCart, optLines: optLines, optAdd: optAdd, unitPrice: unitPrice, cart: function () { return cart; }, clearCart: function () { cart = []; saveCart(); }, user: function () { return user; }, toast: toast, nameOf: nameOf, openCart: function () { renderCart(); open('cart-sheet'); }, icon: icon, quickAdd: quickAdd, open: open, close: close };
+  window.BIUM = { setUser: function (u) { user = u; store.set('bium_user', u); renderUser(); }, send: send, src: function () { return hasSrc() ? SRC : null; }, KAKAO: S.KAKAO, t: t, lang: function () { return LANG; }, applyLang: applyLang, won: won, byId: byId, urlOf: urlOf, cardHtml: cardHtml, posAttr: posAttr, sizesOf: sizesOf, sizeOpts: sizeOpts, allOut: allOut, api: api, addToCart: addToCart, optLines: optLines, optAdd: optAdd, unitPrice: unitPrice, cart: function () { return cart; }, clearCart: function () { cart = []; saveCart(); }, user: function () { return user; }, toast: toast, nameOf: nameOf, openCart: function () { renderCart(); open('cart-sheet'); }, icon: icon, quickAdd: quickAdd, open: open, close: close };
 })();

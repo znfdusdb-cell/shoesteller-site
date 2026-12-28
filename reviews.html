@@ -3,7 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>후기 — BIUM</title>
+<title>구매 후기 | 슈즈텔러 비움 커스텀 신발</title>
+<meta name="description" content="커스텀 신발을 받아 본 분들이 아이디어스와 스마트스토어에 남긴 후기와 사진입니다.">
+<link rel="canonical" href="https://biumstudio.com/reviews.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="슈즈텔러 비움">
+<meta property="og:title" content="구매 후기 | 슈즈텔러 비움 커스텀 신발">
+<meta property="og:description" content="커스텀 신발을 받아 본 분들이 아이디어스와 스마트스토어에 남긴 후기와 사진입니다.">
+<meta property="og:url" content="https://biumstudio.com/reviews.html">
+<meta property="og:image" content="https://biumstudio.com/assets/p/cosmos/01.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="assets/brand/logo-black-160.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,7 +49,7 @@
   var nm = function (x) { return B.lang() === 'en' ? x.en : x.ko; };
   function one(x) {
     var r = x.r, p = x.p;
-    return '<article class="rv-item ra-item"><a class="ra-prod" href="product.html?id=' + p.id + '#reviews"><img src="' + p.photos[0] + '" alt=""' + B.posAttr(p, 0) + ' loading="lazy"><span>' + esc(B.nameOf(p)) + '</span></a>' +
+    return '<article class="rv-item ra-item"><a class="ra-prod" href="' + B.urlOf(p) + '#reviews"><img src="' + p.photos[0] + '" alt=""' + B.posAttr(p, 0) + ' loading="lazy"><span>' + esc(B.nameOf(p)) + '</span></a>' +
       '<div><div class="rv-top">' + star(r.rating) + '<span>' + esc(r.name) + '</span><span>' + esc(r.date) + '</span><span>' + (SRC[r.src] || '') + '</span></div>' +
       (r.option ? '<p class="rv-opt">' + esc(r.option) + '</p>' : '') + '<p class="rv-txt">' + esc(r.text).replace(/\n/g, '<br>') + '</p>' +
       ((r.photos || []).length ? '<div class="rv-ph">' + r.photos.map(function (ph) { return '<button type="button" data-zoom="' + esc(ph) + '"><img src="' + esc(ph) + '" alt="후기 사진" loading="lazy"></button>'; }).join('') + '</div>' : '') + '</div></article>';

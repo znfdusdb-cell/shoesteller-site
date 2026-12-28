@@ -3,8 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>슈즈텔러 커스텀 신발</title>
+<title>슈즈텔러 비움 | 손으로 그리는 커스텀 신발, 꽃신</title>
 <meta name="description" content="손으로 그리는 커스텀 신발. 사계절 꽃신, 축구 커스텀, 내 이야기를 담은 한 켤레. 슈즈텔러 비움.">
+<link rel="canonical" href="https://biumstudio.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="슈즈텔러 비움">
+<meta property="og:title" content="슈즈텔러 비움 | 손으로 그리는 커스텀 신발, 꽃신">
+<meta property="og:description" content="손으로 그리는 커스텀 신발. 사계절 꽃신, 축구 커스텀, 내 이야기를 담은 한 켤레. 슈즈텔러 비움.">
+<meta property="og:url" content="https://biumstudio.com/">
+<meta property="og:image" content="https://biumstudio.com/assets/p/cosmos/01.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="assets/brand/logo-black-160.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -117,12 +125,12 @@
   /* 룩북: 메이슨식 */
   var track = $('#look-grid'), desk = $('#look-desk'), L = S.lookbook, curL = 0;
   function pinHtml(l, i) { var pin = l.pin || [50, 80], p = B.byId(l.product); return '<button class="lk-pin" type="button" data-look="' + i + '" style="left:' + pin[0] + '%;top:' + pin[1] + '%" aria-label="' + (p ? p.name : '') + ' 보기"></button>'; }
-  function cardMini(p) { return '<a class="lkd-card" href="product.html?id=' + p.id + '">' + (p.isNew ? '<span class="lkd-new">NEW</span>' : '') + '<span class="lkd-img"><img src="' + p.photos[0] + '" alt="" loading="lazy"' + B.posAttr(p, 0) + '></span><span class="lkd-meta"><span>' + B.nameOf(p) + '</span><span>' + B.won(p.price) + '</span></span></a>'; }
+  function cardMini(p) { return '<a class="lkd-card" href="' + B.urlOf(p) + '">' + (p.isNew ? '<span class="lkd-new">NEW</span>' : '') + '<span class="lkd-img"><img src="' + p.photos[0] + '" alt="" loading="lazy"' + B.posAttr(p, 0) + '></span><span class="lkd-meta"><span>' + B.nameOf(p) + '</span><span>' + B.won(p.price) + '</span></span></a>'; }
   track.innerHTML = L.map(function (l, i) { return '<div class="lk"><div class="lk-ph"><img src="' + l.photo + '" alt="' + l.ko + ' 룩" loading="lazy">' + pinHtml(l, i) + '</div></div>'; }).join('');
   desk.innerHTML = L.map(function (l, i) {
     var p = B.byId(l.product); if (!p) return '';
     return '<div class="lkd' + (i ? '' : ' on') + '"><div class="lk-ph"><img src="' + l.photo + '" alt="' + l.ko + ' 룩" loading="lazy">' + pinHtml(l, i) + '</div>' +
-      '<div class="lkd-p">' + cardMini(p) + '<a class="btn lkd-btn" href="product.html?id=' + p.id + '">VIEW PRODUCT</a>' +
+      '<div class="lkd-p">' + cardMini(p) + '<a class="btn lkd-btn" href="' + B.urlOf(p) + '">VIEW PRODUCT</a>' +
       '<div class="lkd-dots">' + L.map(function (x, k) { return '<button type="button" data-go="' + k + '"' + (k === i ? ' aria-current="true"' : '') + ' aria-label="' + (k + 1) + '번째 룩"></button>'; }).join('') + '</div></div></div>';
   }).join('');
   function showDesk(i) { curL = (i + L.length) % L.length; $$('.lkd', desk).forEach(function (d, k) { d.classList.toggle('on', k === curL); }); }
@@ -133,7 +141,7 @@
   function sheet(i) {
     var l = L[i], p = B.byId(l.product); if (!p) return;
     $('#look-body').innerHTML = cardMini(p).replace('lkd-card', 'lkd-card sheet-card') +
-      '<div class="lk-acts"><button class="btn" type="button" id="lk-add">' + (B.lang() === 'en' ? 'Add to bag' : '담기') + '</button><a class="btn line" href="product.html?id=' + p.id + '">' + B.t('look.view') + '</a></div>' +
+      '<div class="lk-acts"><button class="btn" type="button" id="lk-add">' + (B.lang() === 'en' ? 'Add to bag' : '담기') + '</button><a class="btn line" href="' + B.urlOf(p) + '">' + B.t('look.view') + '</a></div>' +
       (l.items && l.items.length ? '<div class="lk-wear"><span class="lbl">' + B.t('look.wear') + '</span>' + l.items.map(function (it) { return '<p>' + it + '</p>'; }).join('') + '</div>' : '');
     $('#lk-add').addEventListener('click', function () { B.close('look-sheet'); B.quickAdd(p.id); });
     $$('.lk-pin').forEach(function (b) { b.setAttribute('aria-current', b.getAttribute('data-look') === String(i) ? 'true' : 'false'); });
@@ -145,7 +153,7 @@
   /* 커스텀 스튜디오: 비포·애프터 */
   var SD = S.STUDIO || {};
   $('#ba .ba-after').src = SD.after || ''; $('#ba .ba-before img').src = SD.before || '';
-  if (SD.product) $('#ba-prod').href = 'product.html?id=' + SD.product;
+  if (SD.product) $('#ba-prod').href = 'shoes/' + SD.product + '.html';
   (function () {
     var ba = $('#ba'), rng = $('input', ba), dragging = false;
     function set(v) { v = Math.max(0, Math.min(100, v)); ba.style.setProperty('--x', v + '%'); rng.value = v; }

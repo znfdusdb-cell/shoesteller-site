@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="/">
+<title>대한민국 · 김민재 4 | 축구팬 선물 - 슈즈텔러 비움</title>
+<meta name="description" content="빨간 스우시 위에 MJ KIM 4번과 호랑이 엠블럼. 국가대표 경기 날을 위해.">
+<link rel="canonical" href="https://biumstudio.com/shoes/minjae.html">
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="슈즈텔러 비움">
+<meta property="og:title" content="대한민국 · 김민재 4 | 축구팬 선물 - 슈즈텔러 비움">
+<meta property="og:description" content="빨간 스우시 위에 MJ KIM 4번과 호랑이 엠블럼. 국가대표 경기 날을 위해.">
+<meta property="og:url" content="https://biumstudio.com/shoes/minjae.html">
+<meta property="og:image" content="https://biumstudio.com/assets/fb/f13.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script>window.PID = "minjae";</script>
+<link rel="icon" type="image/png" href="assets/brand/logo-black-160.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Hanken+Grotesk:wght@300;400&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/products.js"></script>
+<script src="assets/reviews.js"></script>
+<script src="assets/details.js"></script>
+</head>
+<body>
+<main id="main">
+  <div class="pdm" id="pd"><div class="pdm-gal"><div class="pdm-ph"><img src="assets/fb/f13.jpg" alt="대한민국 · 김민재 4"></div></div><div class="pdm-info"><div class="pdm-in"><h1>대한민국 · 김민재 4</h1><p>빨간 스우시 위에 MJ KIM 4번과 호랑이 엠블럼. 국가대표 경기 날을 위해.</p><h2>빨간 라인 위의 4번</h2><p>나이키 라인을 빨갛게 칠하고, 그 위에 MJ KIM과 4번을 올렸습니다. 뒤쪽에는 호랑이 엠블럼이 들어가요.</p><h2>원하시면 편지와 포장도 해 드려요</h2><p>주문할 때 요청 사항에 원한다고 적어 주신 경우에만 해 드립니다. 편지는 넣을 말을 함께 적어 주시면 손글씨로 옮겨 적고, 포장은 크라프트지로 해 드립니다. 추가금은 없습니다.</p><h2>그림이 잘 붙게 손질합니다</h2><p>그리기 전에 신발 겉면을 닦고, 물감이 잘 붙도록 표면을 손질합니다.</p><h2>손으로 그립니다</h2><p>라인을 칠하고 이름과 등번호, 엠블럼을 손으로 그립니다.</p><h2>코팅하고 말립니다</h2><p>그림 위를 코팅하고 충분히 말린 뒤 보내 드립니다.</p></div></div></div>
+  <section class="dt" id="detail" aria-label="상세 설명" hidden></section>
+  <section class="msec rvsec" id="reviews" aria-labelledby="rv-h" hidden><p class="mtitle" id="rv-h">REVIEWS</p><div class="wrap rv" id="rv"></div></section>
+  <section class="msec" aria-labelledby="more-h"><p class="mtitle" id="more-h" data-t="pd.more2"></p><div class="track" id="more"></div></section>
+</main>
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  'use strict';
+  var S = window.SHOES, B = window.BIUM, C = S.CONTENT;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
+  /* shoes/<작품>.html(검색용 고정 주소)은 window.PID로, 예전 주소는 ?id= 로 작품을 고른다 */
+  var id = window.PID || new URLSearchParams(location.search).get('id');
+  var p = B.byId(id);
+  if (!p) { if (id) { location.replace('shop.html'); return; } p = S.products[0]; }
+  if (!window.PID) document.title = p.name + ' — BIUM';
+  /* 검색엔진용 상품 정보. 값이 바뀌면 같이 바뀌도록 products.js에서 바로 읽는다 */
+  (function () {
+    var site = 'https://biumstudio.com/', url = site + B.urlOf(p), j = document.createElement('script');
+    if (!$('link[rel=canonical]')) { var c = document.createElement('link'); c.rel = 'canonical'; c.href = url; document.head.appendChild(c); }
+    j.type = 'application/ld+json';
+    j.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: p.desc, sku: p.id,
+      image: p.photos.slice(0, 4).map(function (x) { return site + x; }), url: url,
+      offers: { '@type': 'Offer', url: url, priceCurrency: 'KRW', price: p.price, availability: 'https://schema.org/' + (B.allOut(p) ? 'OutOfStock' : 'InStock') } });
+    document.head.appendChild(j);
+  })();
+  var fit = p.fit === 'contain' ? 'contain' : '', size = null;
+  var RV = ((window.REVIEWS || {})[p.id] || []).slice().sort(function (a, b) { return (b.date || '') < (a.date || '') ? -1 : 1; });
+  var avg = RV.length ? (RV.reduce(function (s, r) { return s + (+r.rating || 0); }, 0) / RV.length).toFixed(1) : '';
+  var ico = function (d) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>'; };
+  var acc = function (k, body) { return '<details><summary>' + k + '</summary><div>' + body + '</div></details>'; };
+  /* 그리는 영상이 있는 작품 */
+  var VID = (((window.DETAILS || {}).items || {})[p.id] || {}).v;
+  var vid = function (v) { return '<video muted loop playsinline preload="none" poster="' + v[1] + '" src="' + v[0] + '" aria-label="신발에 그리는 영상"></video>'; };
+  /* 영상은 첫 사진 다음, 두 번째 자리 */
+  var MV = VID ? '<div class="pdm-mv">' + vid(VID) + '</div>' : '';
+  $('#pd').innerHTML =
+    '<div class="pdm-gal" id="gal">' + p.photos.map(function (ph, i) { return '<div class="pdm-ph" role="button" tabindex="0" aria-label="사진 ' + (i + 1) + ' 크게 보기"><img class="' + fit + '" src="' + ph + '" alt="' + p.name + ' 사진 ' + (i + 1) + '"' + (i ? ' loading="lazy"' : '') + B.posAttr(p, i) + '></div>' + (i ? '' : MV); }).join('') + '</div>' +
+    (p.photos.length > 1 || VID ? '<div class="pdm-dots" id="gdots">' + (VID ? [0] : []).concat(p.photos).map(function (x, i) { return '<i' + (i ? '' : ' class="on"') + '></i>'; }).join('') + '</div>' : '') +
+    '<div class="pdm-info"><div class="pdm-in">' +
+      (p.isNew ? '<span class="pdm-new">NEW</span>' : '') +
+      '<h1>' + B.nameOf(p) + '</h1>' +
+      '<p class="pdm-desc" id="desc">' + p.desc + '</p><button class="ulink" type="button" id="more-desc" data-t="pd.readmore"></button>' +
+      '<p class="pdm-price" id="price">' + B.won(p.price) + '</p>' +
+      '<p class="pdm-sub">' + p.sub + (RV.length ? ' · <a class="ulink" href="' + location.pathname + location.search + '#reviews">후기 ' + RV.length + '개 · ★ ' + avg + '</a>' : p.reviews ? ' · 아이디어스 후기 ' + p.reviews + '개' : '') + '</p>' +
+      (p.options || []).map(function (g, gi) { return '<p class="pdm-lbl">' + g.name + '</p><div class="pdm-opts" data-g="' + gi + '">' + g.choices.map(function (c, ci) { return '<button type="button" data-c="' + ci + '" aria-pressed="' + (ci ? 'false' : 'true') + '">' + c.label + (c.add ? ' <small>+' + B.won(c.add) + '</small>' : '') + '</button>'; }).join('') + '</div>'; }).join('') +
+      '<p class="pdm-lbl"><span data-t="pd.size"></span>:</p>' +
+      '<div class="pdm-sizes" id="sizes">' + B.sizesOf(p).map(function (x) { return '<button type="button" data-size="' + x.z + '" aria-pressed="false"' + (x.out ? ' disabled class="out" title="품절"' : '') + '>' + x.z + '</button>'; }).join('') + '</div>' +
+      (B.allOut(p) ? '<p class="pdm-soldout">지금은 모든 사이즈가 품절이에요. 같은 디자인으로 주문 제작을 원하시면 상담을 남겨 주세요.</p>' : '') +
+      '<select class="pdm-select" id="size-sel" aria-label="사이즈"><option value="" data-t="pd.select"></option>' + B.sizeOpts(p) + '</select>' +
+      '<p class="pdm-cap" data-t="pd.cap"></p>' +
+      '<button class="btn wide" type="button" id="add"><span data-t="pd.select"></span></button>' +
+      '<div class="pdm-alt"><button class="ulink" type="button" id="buy" data-t="pd.buy"></button><a class="ulink" href="book.html?type=order&design=' + (p.cat === 'story' ? 'personal' : 'existing') + '&id=' + p.id + '" data-t="pd.consult"></a><a class="ulink" href="studio.html?base=' + p.base + '" data-t="studio.btn"></a></div>' +
+      '<p class="msg" id="msg"></p>' +
+      '<ul class="pdm-trust"><li>' + ico('M4 20l4-1 11-11-3-3L5 16zM14 6l3 3') + '<span data-t="pd.trust1"></span></li><li>' + ico('M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 100-4 2 2 0 000 4zM17 19a2 2 0 100-4 2 2 0 000 4z') + '<span data-t="pd.trust2"></span></li><li>' + ico('M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z') + '<span data-t="pd.trust3"></span></li></ul>' +
+      '<div class="faq pdm-acc">' + acc(B.t('pd.d1'), '<p>' + p.desc + '</p>') + acc(B.lang() === 'en' ? 'Size and fit' : '사이즈와 착용감', '<p>' + C.size_guide + '</p>') + acc(B.t('pd.d3'), '<p>' + C.materials + ' ' + C.care + '</p>') + acc(B.t('pd.d4'), '<p>' + C.lead_time + ' ' + C.shipping + '</p>') + acc(B.lang() === 'en' ? 'Returns' : '교환·반품', '<p>' + C.returns + ' <a href="terms.html">자세히</a></p>') + acc(B.t('pd.d2'), '<p>' + C.revisions + '</p>') + '</div>' +
+    '</div></div>';
+  B.applyLang($('#pd'));
+  if (p.desc.length < 90) $('#more-desc').hidden = true;
+  $('#more-desc').onclick = function () { $('#desc').classList.toggle('open'); };
+  function pick(z) { size = z; $$('#sizes button').forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-size') === String(z) ? 'true' : 'false'); }); $('#size-sel').value = z || ''; $('#add').innerHTML = '<span>' + (z ? B.t('pd.add') : B.t('pd.select')) + '</span>'; $('#msg').textContent = ''; }
+  $$('#sizes button').forEach(function (b) { b.onclick = function () { pick(+b.getAttribute('data-size')); }; });
+  $('#size-sel').onchange = function () { pick(this.value ? +this.value : null); };
+  function need() { if (!size) { $('#msg').textContent = B.t('pd.pick'); return false; } return true; }
+  var opts = (p.options || []).map(function (g, gi) { return [gi, 0]; });
+  $$('.pdm-opts').forEach(function (box) { var gi = +box.getAttribute('data-g'); $$('button', box).forEach(function (b) { b.onclick = function () { opts[gi] = [gi, +b.getAttribute('data-c')]; var ch = p.options[gi].choices[opts[gi][1]]; if (ch.photo != null) { var im = $('#gal img'); im.src = p.photos[ch.photo]; im.removeAttribute('style'); $('#gal').scrollLeft = 0; if (innerWidth >= 760 && $('#gal').getBoundingClientRect().top < 0) scrollTo({ top: 0, behavior: 'smooth' }); } $$('button', box).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); $('#price').textContent = B.won(p.price + B.optAdd(p, opts)); }; }); });
+  $('#add').onclick = function () { if (!need()) return; B.addToCart(p.id, size, 1, opts.slice()); B.openCart(); };
+  $('#buy').onclick = function () { if (!need()) return; B.addToCart(p.id, size, 1, opts.slice()); location.href = 'checkout.html'; };
+  var g = $('#gal');
+  if ($('#gdots')) g.addEventListener('scroll', function () { var k = Math.round(g.scrollLeft / g.clientWidth); $$('#gdots i').forEach(function (d, i) { d.classList.toggle('on', i === k); }); });
+
+  /* 영상은 미리 받아 두고 화면에 보일 때만 돈다. 움직임 줄이기를 켠 폰에서는 눌러서 본다 */
+  setTimeout(function () {
+    var ready = function (v) { if (v.preload !== 'auto') { v.preload = 'auto'; if (v.paused) v.load(); } };
+    var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    $$('#gal video, #detail video').forEach(function (v) {
+      if (calm || !('IntersectionObserver' in window)) { v.controls = true; return; }
+      if (v.closest('#gal')) { if (document.readyState === 'complete') ready(v); else addEventListener('load', function () { ready(v); }); }
+      else new IntersectionObserver(function (es, o) { if (es.some(function (e) { return e.isIntersecting; })) { o.disconnect(); ready(v); } }, { rootMargin: '1200px 0px' }).observe(v);
+      new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { var q = v.play(); if (q) q.catch(function (x) { if (x.name === 'NotAllowedError') v.controls = true; }); } else v.pause(); }); }, { threshold: .3 }).observe(v);
+    });
+  }, 0);
+
+  /* 사진 크게 보기: 한 번 누르면 누른 자리를 가운데로 크게, 다시 누르면 닫힌다 */
+  function look(el, fx, fy) {
+    var from = document.activeElement, box = document.createElement('div');
+    box.className = 'pv'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', '크게 본 사진');
+    box.innerHTML = '<div class="pv-view"><img src="' + el.getAttribute('src') + '" alt="' + p.name + '"></div><button type="button" aria-label="닫기">' + ico('M5 5l14 14M19 5L5 19') + '</button>';
+    var view = $('.pv-view', box), im = $('img', box), x = $('button', box);
+    /* 목록 사진은 정사각형으로 잘려 보이므로, 원본에서 누른 자리로 바꿔 계산한다 */
+    var ar = el.naturalWidth / el.naturalHeight || 1;
+    if (!el.classList.contains('contain')) { if (ar > 1) fx = .5 + (fx - .5) / ar; else fy = .5 + (fy - .5) * ar; }
+    function mid() { im.style.width = Math.max(view.clientWidth, view.clientHeight * ar) + 'px'; view.scrollLeft = im.offsetWidth * fx - view.clientWidth / 2; view.scrollTop = im.offsetHeight * fy - view.clientHeight / 2; }
+    function shut() { document.removeEventListener('keydown', key); document.body.style.overflow = ''; document.body.removeChild(box); if (from && from.focus) from.focus({ preventScroll: true }); }
+    function key(e) { if (e.key === 'Escape') shut(); else if (e.key === 'Tab') e.preventDefault(); }
+    box.onclick = shut; im.onload = mid; document.addEventListener('keydown', key);
+    document.body.style.overflow = 'hidden'; document.body.appendChild(box); mid(); x.focus();
+  }
+  $$('.pdm-ph').forEach(function (d) {
+    var im = $('img', d);
+    d.onclick = function (e) { var r = d.getBoundingClientRect(); look(im, (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); };
+    d.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); look(im, .5, .5); } };
+  });
+
+  /* 상세 설명: 내용은 assets/details.js */
+  (function () {
+    var A = window.DETAILS, d = A && A.items[p.id]; if (!d) return;
+    var K = A.common, pic = function (src, cls) { return src ? '<img' + (cls ? ' class="' + cls + '"' : '') + ' src="' + src + '" alt="" loading="lazy">' : ''; };
+    var head = function (t) { return '<h2 class="dt-h">' + t + '</h2>'; };
+    var row = function (r) { return '<div class="dt-row' + (r[0] ? '' : ' txt') + '">' + pic(r[0]) + '<div><h3>' + r[1] + '</h3><p>' + r[2] + '</p></div></div>'; };
+    /* 나이키 신발만: 이 작품에서 고를 수 있는 사이즈의 줄만 보여 준다 */
+    var zs = B.sizesOf(p).map(function (x) { return +x.z; }), nk = /나이키/.test(p.sub) ? K.nike.filter(function (r) { return zs.indexOf(r[0]) > -1; }) : [];
+    var men = nk.some(function (r) { return !r[2]; });
+    var table = nk.length ? '<table class="dt-size"><thead><tr><th>사이즈(mm)</th><th>발 길이(약 cm)</th><th>US 우먼</th>' + (men ? '<th>US 맨</th>' : '') + '</tr></thead><tbody>' + nk.map(function (r) { return '<tr><th>' + r[0] + '</th><td>' + r[1] + '</td><td>' + (r[2] || '-') + '</td>' + (men ? '<td>' + (r[3] || '-') + '</td>' : '') + '</tr>'; }).join('') + '</tbody></table><p>보통 평소 신는 정사이즈로 고르시면 됩니다. 고민되면 가까운 나이키 매장에서 신어 보는 것이 가장 정확합니다.</p>' : '';
+    var own = d.q.map(function (x) { return x[0]; }).join('|'), qs = d.q.concat(K.q.filter(function (x) { return own.indexOf(x[0]) < 0; }));
+    var step = function (s, i) { return '<li>' + pic(s[0]) + '<h3>' + (i + 1) + '. ' + s[1] + '</h3><p>' + s[2] + '</p></li>'; };
+    var lp = d.l || K.loop[d.k];
+    $('#detail').innerHTML =
+      '<div class="dt-make">' + vid(lp) + '<div><h3>' + K.make[0] + '</h3><p>' + K.make[1] + '</p>' + (lp[2] ? '<p class="dt-src">' + lp[2] + '</p>' : '') + '</div></div>' +
+      pic(d.w, 'dt-top') + d.f.map(row).join('') +
+      head('제작 과정') + pic(d.s, 'dt-mid') + '<ol class="dt-steps' + (d.p.some(function (s) { return s[0]; }) ? '' : ' txt') + '">' + d.p.map(step).join('') + '</ol>' +
+      (d.o ? head('옵션 안내') + '<div class="dt-opt' + (d.o.length > 1 ? ' many' : '') + '">' + d.o.map(function (o) { return pic(o); }).join('') + '</div>' + (d.oc ? '<p class="dt-cap">' + d.oc + '</p>' : '') : '') +
+      '<div class="dt-two">' + [K.ship, K.care[d.k]].map(function (x) { return '<div><h3>' + x[0] + '</h3><p>' + x[1] + '</p></div>'; }).join('') + '</div>' +
+      head('자주 묻는 질문') + '<div class="faq pdm-acc">' + (table ? acc('사이즈 표', table) : '') + qs.map(function (x) { return acc(x[0], '<p>' + x[1] + '</p>'); }).join('') + '</div>' +
+      '<div class="dt-by"><h3>' + K.artist[0] + '</h3><p>' + K.artist[1] + '</p></div>';
+    $('#detail').hidden = false;
+  })();
+
+  var more = S.products.filter(function (x) { return x.id !== p.id && (x.cat === p.cat || x.base === p.base); }).slice(0, 8);
+  $('#more').innerHTML = more.map(B.cardHtml).join(''); B.applyLang($('#more'));
+
+  /* 후기 */
+  if (RV.length) {
+    var esc = function (t) { return String(t || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+    var star = function (n) { n = Math.round(+n || 0); return '<span class="rv-star" aria-label="별점 ' + n + '">' + '★★★★★'.slice(0, n) + '<i>' + '★★★★★'.slice(0, 5 - n) + '</i></span>'; };
+    var src = { idus: '아이디어스', smartstore: '스마트스토어' };
+    var photos = RV.reduce(function (a, r) { return a.concat(r.photos || []); }, []);
+    var one = function (r) { return '<article class="rv-item"><div class="rv-top">' + star(r.rating) + '<span>' + esc(r.name) + '</span><span>' + esc(r.date) + '</span><span>' + (src[r.src] || '') + '</span></div>' + (r.option ? '<p class="rv-opt">' + esc(r.option) + '</p>' : '') + '<p class="rv-txt">' + esc(r.text).replace(/\n/g, '<br>') + '</p>' + ((r.photos || []).length ? '<div class="rv-ph">' + r.photos.map(function (ph) { return '<button type="button" data-zoom="' + esc(ph) + '"><img src="' + esc(ph) + '" alt="후기 사진" loading="lazy"></button>'; }).join('') + '</div>' : '') + '</article>'; };
+    var shown = 5;
+    function draw() {
+      $('#rv').innerHTML = '<div class="rv-sum"><b>' + avg + '</b>' + star(avg) + '<span>후기 ' + RV.length + '개</span></div>' +
+        (photos.length ? '<div class="rv-strip">' + photos.slice(0, 12).map(function (ph) { return '<button type="button" data-zoom="' + esc(ph) + '"><img src="' + esc(ph) + '" alt="후기 사진" loading="lazy"></button>'; }).join('') + '</div>' : '') +
+        RV.slice(0, shown).map(one).join('') + (RV.length > shown ? '<button class="btn line rv-more" type="button" id="rv-more">후기 더 보기 (' + (RV.length - shown) + ')</button>' : '');
+      var m = $('#rv-more'); if (m) m.onclick = function () { shown += 10; draw(); };
+    }
+    draw(); $('#reviews').hidden = false;
+    $('#rv').addEventListener('click', function (e) { var z = e.target.closest('[data-zoom]'); if (!z) return; var d = document.createElement('div'); d.className = 'rv-zoom'; d.innerHTML = '<img src="' + z.getAttribute('data-zoom') + '" alt="">'; d.onclick = function () { d.remove(); }; document.body.appendChild(d); });
+  }
+})();
+</script>
+</body>
+</html>

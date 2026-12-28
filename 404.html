@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>페이지를 찾을 수 없어요 — 슈즈텔러</title>
+<script>
+/* 새 작품은 고정 페이지가 만들어지기 전까지 product.html로 보낸다 */
+(function () { var m = /^\/shoes\/([\w-]+)\.html$/.exec(location.pathname); if (m) location.replace('/product.html?id=' + m[1] + location.hash); })();
+</script>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<main style="padding:120px 24px;text-align:center"><h1>페이지를 찾을 수 없어요</h1><p><a class="ulink" href="/shop.html">작품 보러 가기</a></p></main>
+</body>
+</html>
